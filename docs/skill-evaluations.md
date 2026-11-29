@@ -70,3 +70,37 @@ I started the server with a module that does not exist (`app.missing:app` instea
 - If port 8000 is already used by another server, the health step could pass by calling that server instead. The skill tells you to change the port, but it does not check for this itself.
 
 **Limits:** I tried one failure case and one normal run, so this is a spot check.
+
+## Subhadeep
+
+**Skill:** `brain-refine` (SK-2). **Date:** 2026-11-30.
+
+### Setup
+
+`brain-refine` is run by an agent, so I wrote `scripts/evaluate_brain_refine.py` in the same style as `evaluate_brain_ingest.py`. Its `setup` mode copies `brain/`, `scripts/` and `.claude/skills/` to a folder outside the repo and adds three faults. The real `brain/` folder is never changed.
+
+| Fault | What the script adds |
+| --- | --- |
+| Note in inbox | A raw capture on cursor pagination in `brain/inbox/` |
+| Duplicate note | `sqlite-wal-mode-notes`, a short copy of `sqlite-acid-and-wal-concurrency` with one extra point, linked from another note and the index |
+| Broken link | A typo, `idempotent-api-desgin-patterns` |
+
+Then Claude followed the skill on the copy, and the script's `check` mode ran 14 checks on the result.
+
+### Results
+
+| Run | Result |
+| --- | --- |
+| Control: faulty copy, not refined | 3 of 14 checks passed, `validate_brain.py` rejected it (as expected) |
+| After running the skill | 14 of 14 checks passed, `validate_brain.py` and `validate_skills.py` passed |
+
+The skill moved the capture to `resources/` and rewrote it as a research note. It copied the extra point into the kept note, deleted the duplicate, pointed both links to the kept note, fixed the typo and added a `refine` entry to the log.
+
+**Findings**
+
+- `validate_brain.py` only caught 1 of the 3 faults, the typo. The inbox note and the duplicate both passed it, so the skill has to read the notes to find them. Running the validator is not enough.
+- The skill says to use `git mv`, but the copy was not a Git repo, so a normal move was used. In the real repo this would still work.
+- "Links fixed" in the log is unclear. It is not obvious whether a link changed because of a merge counts, so I wrote 2.
+- The skill had no source document for the inbox note, so it left `related_requirements` empty and asked about it under Open questions, the same as `brain-ingest` does.
+
+**Limits:** I planted the faults myself and the duplicate was easy to spot. This is one run, so it is a spot check. `brain-refine` has not been run on the real brain yet.
