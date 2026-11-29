@@ -165,3 +165,10 @@ Append-only record of changes to the brain, oldest first. Do not edit past entri
 - Notes added: [[stage2-ai-session-hardh]]
 - Notes updated: none
 - Requirements linked: [[SK-3]], [[SE-3]], [[FR-5]], [[TQ-7]]
+
+## [2026-11-30] review | Hardh's section in the Stage 2 review
+
+- Source: Hardh's view of Stage 2 and [[stage2-ai-session-hardh]]
+- Notes added: none
+- Notes updated: [[stage2-review-retrospective]]
+- Requirements linked: [[FR-5]]
