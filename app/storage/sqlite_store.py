@@ -159,6 +159,27 @@ class SqliteStore:
         )
         return cursor.lastrowid
 
+    def get_transaction(self, transaction_id: int) -> dict | None:
+        row = self.conn.execute("SELECT * FROM transactions WHERE id = ?", (transaction_id,)).fetchone()
+        return dict(row) if row else None
+
+    def get_entries(self, transaction_id: int) -> list[dict]:
+        """The ledger entries of one transaction, oldest first."""
+        rows = self.conn.execute(
+            "SELECT * FROM ledger_entries WHERE transaction_id = ? ORDER BY id", (transaction_id,)
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+    def get_reversal_id(self, transfer_id: int) -> int | None:
+        """The id of the reversal that undid this transfer, or None if it was never reversed."""
+        row = self.conn.execute("SELECT id FROM transactions WHERE reverses = ?", (transfer_id,)).fetchone()
+        return row["id"] if row else None
+
+    def list_entries(self) -> list[dict]:
+        """Every ledger entry in the order it was written, for the hash chain check (ADR-0003)."""
+        rows = self.conn.execute("SELECT * FROM ledger_entries ORDER BY id").fetchall()
+        return [dict(row) for row in rows]
+
     def get_idempotency(self, account_id: int, idem_key: str) -> dict | None:
         row = self.conn.execute(
             "SELECT * FROM idempotency_keys WHERE account_id = ? AND idem_key = ?",

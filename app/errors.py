@@ -71,6 +71,18 @@ class InsufficientFunds(AppError):
     message = "The wallet does not have enough money for this transfer."
 
 
+class AlreadyReversed(AppError):
+    status_code = 409
+    code = "already_reversed"
+    message = "This transfer was already reversed."
+
+
+class ReversalNotPossible(AppError):
+    status_code = 409
+    code = "reversal_not_possible"
+    message = "The receiving wallet no longer has enough money to reverse this transfer."
+
+
 class IdempotencyKeyReused(AppError):
     status_code = 422
     code = "idempotency_key_reused"
