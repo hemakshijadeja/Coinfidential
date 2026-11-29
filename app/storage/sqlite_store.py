@@ -87,6 +87,29 @@ class SqliteStore:
             self._rollback()
             raise
 
+    @contextmanager
+    def read_snapshot(self):
+        """A plain BEGIN read transaction, for the FR-5 reconciliation check.
+
+        In WAL mode every read inside it sees the database as it was at the first
+        read, so transfers that commit while we read cannot cause false alarms
+        (FR-5.3). It never takes the write lock, so transfers are not held up.
+        """
+        try:
+            self.conn.execute("BEGIN")
+        except sqlite3.Error as error:
+            raise to_store_error(error) from error
+        try:
+            yield self
+            # Nothing was written, so COMMIT just ends the read transaction.
+            self.conn.execute("COMMIT")
+        except sqlite3.Error as error:
+            self._rollback()
+            raise to_store_error(error) from error
+        except BaseException:
+            self._rollback()
+            raise
+
     def _rollback(self) -> None:
         # Some errors make SQLite roll back by itself, so only roll back if still open.
         if self.conn.in_transaction:
@@ -179,6 +202,16 @@ class SqliteStore:
         """Every ledger entry in the order it was written, for the hash chain check (ADR-0003)."""
         rows = self.conn.execute("SELECT * FROM ledger_entries ORDER BY id").fetchall()
         return [dict(row) for row in rows]
+
+    def list_wallets(self) -> list[dict]:
+        """Every wallet, including the system wallets, for reconciliation (FR-5.2)."""
+        rows = self.conn.execute("SELECT * FROM wallets ORDER BY id").fetchall()
+        return [dict(row) for row in rows]
+
+    def list_triggers(self) -> list[str]:
+        """The names of the triggers in the database, so reconciliation can see if one was dropped."""
+        rows = self.conn.execute("SELECT name FROM sqlite_master WHERE type = 'trigger'").fetchall()
+        return [row["name"] for row in rows]
 
     def get_idempotency(self, account_id: int, idem_key: str) -> dict | None:
         row = self.conn.execute(
