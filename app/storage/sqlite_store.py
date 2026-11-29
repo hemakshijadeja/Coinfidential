@@ -54,9 +54,18 @@ def to_store_error(error: sqlite3.Error) -> StoreError:
 
 class SqliteStore:
     def __init__(self, path: str | Path) -> None:
-        self.conn = connect(path)
-        # The schema only uses IF NOT EXISTS / OR IGNORE, so this is safe on an existing database.
-        self.conn.executescript(SCHEMA_FILE.read_text(encoding="utf-8"))
+        try:
+            self.conn = connect(path)
+        except sqlite3.Error as error:
+            raise to_store_error(error) from error
+        try:
+            # The schema only uses IF NOT EXISTS / OR IGNORE, so this is safe on an existing database.
+            # The INSERT OR IGNORE still needs the write lock, so it can time out when many
+            # requests arrive at once (FR-3). That must become a 503, not a raw sqlite3 error.
+            self.conn.executescript(SCHEMA_FILE.read_text(encoding="utf-8"))
+        except sqlite3.Error as error:
+            self.conn.close()
+            raise to_store_error(error) from error
 
     def close(self) -> None:
         self.conn.close()
