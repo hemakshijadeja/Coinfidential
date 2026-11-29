@@ -2,6 +2,26 @@
 
 All the main changes to Coinfidential are listed here.
 
+## v0.2.0 - Stage 2
+
+Stage 2 was about design, the brain skills and building the first version of the features.
+
+### Added
+
+- Wrote the architecture document with a component diagram.
+- Wrote the database design with an ER diagram and sequence diagrams for reversal and reconciliation.
+- Wrote the API spec for FR-1 to FR-5.
+- Added 6 ADRs in `docs/adr/`: supported currencies, no partial reversals, tamper detection, `BEGIN IMMEDIATE` locking, token format and lifetime, and the storage provider interface.
+- Added the `brain-refine`, `brain-query` and `local-check` skills.
+- Added the SQLite storage layer (WAL mode, integer money, append-only triggers).
+- Built wallet creation (FR-1), idempotent transfers (FR-2), concurrency safety (FR-3), reversals with tamper detection (FR-4) and ledger reconciliation (FR-5), with tests.
+- Ran skill evaluations for all four skills (`docs/skill-evaluations.md`).
+- Each of us wrote an ai-session note, and we wrote the Stage 2 review note together.
+
+### Changed
+
+- Added a table of reconciliation check values to the API spec.
+
 ## v0.1.0 - Stage 1
 
 Stage 1 was about requirements and setting up the project.
