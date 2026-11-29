@@ -60,6 +60,26 @@ This is the Stage 2 review note for [[SB-2]]. Each member adds their own section
 - Evaluate a skill in the same PR that adds it.
 - Fix the port check in `local-check`, or state the limit in the skill.
 
+### Subhadeep
+
+**What worked**
+
+- Writing ADR-0002 before the [[FR-4]] code meant reversals followed a decision already on paper.
+- The [[FR-2]] tests cover retries and 8 threads sending the same key at once.
+- Testing `brain-refine` on a copy of the brain showed it fixes an inbox note, a duplicate and a broken link.
+
+**What didn't work**
+
+- FR-2 and FR-4 each landed as one large commit, which was hard to review.
+- `brain-refine` was written on the first day but only tested on the last, and never run on the real brain.
+- ADR-0002 still says "Proposed", and `validate_brain.py` misses inbox notes and duplicates.
+
+**What to change in Stage 3**
+
+- Commit tests and code separately.
+- Test a skill in the same PR that adds it.
+- Mark ADRs as "Accepted" when the code using them is merged.
+
 ## Relevance to Coinfidential
 
 Stage 3 covers testing and CI, so these changes should be in place before that work starts.
@@ -76,3 +96,4 @@ Stage 3 covers testing and CI, so these changes should be in place before that w
 - [[stage1-review-retrospective]]: The Stage 1 review and the plan for Stage 2.
 - [[stage2-ai-session-claude-usage]]: More detail on how we used Claude in Stage 2.
 - [[stage2-ai-session-aditya]]: Aditya's own Stage 2 AI session note.
+- [[stage2-ai-session-subhadeep]]: Subhadeep's own Stage 2 AI session note.

@@ -144,3 +144,17 @@ Append-only record of changes to the brain, oldest first. Do not edit past entri
 - Notes added: none
 - Notes updated: [[stage2-review-retrospective]]
 - Requirements linked: [[FR-3]], [[TQ-7]]
+
+## [2026-11-30] ingest | Subhadeep's Stage 2 AI session note
+
+- Source: Subhadeep's Stage 2 Claude Code sessions, commits 905586f to c4370af and `docs/skill-evaluations.md`
+- Notes added: [[stage2-ai-session-subhadeep]]
+- Notes updated: none
+- Requirements linked: [[SK-2]], [[SE-3]], [[FR-2]], [[FR-4]], [[TQ-7]]
+
+## [2026-11-30] review | Subhadeep's section in the Stage 2 review
+
+- Source: Subhadeep's view of Stage 2 and [[stage2-ai-session-subhadeep]]
+- Notes added: none
+- Notes updated: [[stage2-review-retrospective]]
+- Requirements linked: [[FR-2]], [[FR-4]]
