@@ -195,7 +195,16 @@ Response `200` (problem found):
 }
 ```
 
-Possible `check` values: `currency_totals` (credits equal debits per currency), `wallet_balance`, `transaction_balance` and `hash_chain` (tamper check, [ADR-0003](adr/0003-tamper-detection.md)).
+Possible `check` values:
+
+| `check` | What it means | Extra fields |
+| --- | --- | --- |
+| `currency_totals` | Credits do not equal debits for a currency (FR-5.1) | `currency`, `debits`, `credits` |
+| `wallet_balance` | A wallet's stored balance does not match its entries (FR-5.2) | `wallet_id`, `stored_balance`, `ledger_balance` |
+| `transaction_balance` | One transaction does not balance in a currency (FR-5.4) | `transaction_id`, `currency`, `debits`, `credits` |
+| `hash_chain` | The first entry where the hash chain breaks (FR-5.4, [ADR-0003](adr/0003-tamper-detection.md)) | `entry_id` |
+| `triggers` | An append-only trigger is missing (ADR-0003) | `trigger` |
+| `unknown_wallet` | An entry points at a wallet that does not exist | `entry_id`, `wallet_id` |
 
 Errors: `401`, `403` (not an admin), `500`.
 
