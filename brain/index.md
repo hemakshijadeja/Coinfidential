@@ -17,6 +17,7 @@ No notes yet.
 - [[stage2-ai-session-claude-usage]]: AI session note on how we used Claude in Stage 2, what worked and what failed. Requirements: [[SE-2]], [[SE-3]], [[SK-2]], [[SK-3]], [[SK-4]], [[TQ-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
 - [[stage2-ai-session-aditya]]: Aditya's AI session note on using Claude for the database design, storage layer, FR-3 and `local-check` in Stage 2. Requirements: [[SE-2]], [[SE-3]], [[SE-6]], [[SK-4]], [[TQ-7]], [[FR-3]].
 - [[stage2-ai-session-subhadeep]]: Subhadeep's AI session note on using Claude for `brain-refine`, ADR-0002, FR-2 and FR-4 in Stage 2. Requirements: [[SK-2]], [[SE-3]], [[FR-2]], [[FR-4]], [[TQ-7]].
+- [[stage2-ai-session-hardh]]: Hardh's AI session note on using Claude for `brain-query`, ADR-0003, ADR-0005, the API spec and FR-5 in Stage 2. Requirements: [[SK-3]], [[SE-3]], [[FR-5]], [[TQ-7]].
 - [[stage2-review-retrospective]]: Stage 2 review, with each member's view of what worked, what didn't and what to change. Requirements: [[SB-2]], [[SE-2]], [[SE-3]], [[SK-2]], [[SK-3]], [[SK-4]], [[TQ-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
 
 ## Resources
