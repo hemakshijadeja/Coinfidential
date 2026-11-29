@@ -14,6 +14,7 @@ No notes yet.
 
 - [[stage1-ai-session-setup]]: AI session note on the Stage 1 setup, what worked and what failed. Requirements: [[SB-1]], [[SB-3]], [[SB-4]], [[SB-5]].
 - [[stage1-review-retrospective]]: Stage 1 review with what worked, what did not, Stage 2 changes, deliverable status and the 4-member task breakdown. Requirements: [[SB-2]], [[SE-4]], [[SB-5]], [[SB-6]], [[SE-1]], [[TQ-7]].
+- [[stage2-ai-session-claude-usage]]: AI session note on how we used Claude in Stage 2, what worked and what failed. Requirements: [[SE-2]], [[SE-3]], [[SK-2]], [[SK-3]], [[SK-4]], [[TQ-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
 
 ## Resources
 
