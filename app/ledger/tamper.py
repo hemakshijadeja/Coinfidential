@@ -2,7 +2,7 @@
 
 Each entry stores hash = SHA-256(prev_hash + its own fields). If someone gets past
 the triggers and edits, deletes or inserts an entry, the chain breaks at that
-point. The FR-5 reconciliation check will call find_tampered_entry().
+point. The FR-5 reconciliation check (app/ledger/reconcile.py) calls find_tampered_entry().
 """
 
 from app.storage import GENESIS_HASH, WalletStore, entry_hash

@@ -81,3 +81,10 @@ class TransferDetails(BaseModel):
     amount: int
     currency: Currency
     reversed_by: int | None
+
+
+class ReconcileOut(BaseModel):
+    balanced: bool
+    checked_at: str
+    # Each problem has a "check" name plus the details for that check (docs/api.md section 3.4).
+    problems: list[dict]
