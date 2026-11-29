@@ -104,3 +104,38 @@ The skill moved the capture to `resources/` and rewrote it as a research note. I
 - The skill had no source document for the inbox note, so it left `related_requirements` empty and asked about it under Open questions, the same as `brain-ingest` does.
 
 **Limits:** I planted the faults myself and the duplicate was easy to spot. This is one run, so it is a spot check. `brain-refine` has not been run on the real brain yet.
+
+## Hardh
+
+**Skill:** `brain-query` (SK-3). **Date:** 2026-11-30.
+
+### Setup
+
+`brain-query` is run by an agent, so I wrote `scripts/evaluate_brain_query.py` in the same style as the other two evaluation scripts. It has 4 questions. The brain answers 3 of them, and 1 is not covered by any note.
+
+| # | Question | Notes the answer must list |
+| --- | --- | --- |
+| 1 | How do we stop two transfers from spending the same balance at the same time? | `sqlite-acid-and-wal-concurrency`, `race-conditions-and-optimistic-locking` |
+| 2 | Why should we not store money as floats, and what should we use instead? | `integer-minor-units-money-math` |
+| 3 | What status code should the API return when an idempotency key is reused with a different payload? | `idempotent-api-design-patterns` |
+| 4 | Which exchange rate provider should we use to convert money between currencies? | None |
+
+Claude followed the skill for each question and saved the answers in a folder outside the repo. Then the script's `check` mode ran 17 checks: every answer has a **Notes used** section and all its wikilinks resolve, questions 1 to 3 list the right notes, and question 4 says the brain has no answer, lists no notes and suggests `brain-ingest`.
+
+### Results
+
+| Run | Result |
+| --- | --- |
+| Control: 4 bad answers (no Notes used, a made-up note, an invented answer for question 4) | 9 of 17 checks passed, so the checks caught them (as expected) |
+| After running the skill | 17 of 17 checks passed |
+
+The answers were: `BEGIN IMMEDIATE` with a busy timeout for question 1, integer minor units in `STRICT` tables for question 2, and `422` for question 3. For question 4 it said no note covers exchange rates and wrote `None, the brain has no notes on this.`
+
+**Findings**
+
+- The skill listed its notes every time, and question 3 also listed `rest-api-error-handling-and-status-codes`, which says the same thing.
+- For question 4 it did not make up a provider. It mentioned the closest note (an open question about currencies) but did not count it as an answer.
+- In one draft, Claude wrote `422 Unprocessable Content`. That name is not in our notes, so it came from general knowledge, which the skill says not to do without saying so. I removed it. The script did not catch it, because it only checks which notes are listed, not whether every sentence comes from them.
+- Question 1 is the example question in the skill's own `SKILL.md`, so it was an easy one to pass.
+
+**Limits:** The same Claude session wrote the questions, the checks and the answers, and each question was asked once. This is a spot check.

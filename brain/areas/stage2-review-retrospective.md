@@ -80,6 +80,26 @@ This is the Stage 2 review note for [[SB-2]]. Each member adds their own section
 - Test a skill in the same PR that adds it.
 - Mark ADRs as "Accepted" when the code using them is merged.
 
+### Hardh
+
+**What worked**
+
+- Writing ADR-0003 first meant the [[FR-5]] check reused the existing hash-chain check instead of adding its own.
+- The FR-5 tests cover each kind of problem the reconciliation check reports.
+- The `brain-query` evaluation had a control run: bad answers failed 8 of 17 checks, so the checks can catch mistakes.
+
+**What didn't work**
+
+- Claude added two FR-5 checks that neither the SRS nor an ADR asked for, and I only noticed them in its report.
+- `docs/api.md` fell behind FR-5 and had to be fixed afterwards.
+- FR-5 landed as one large commit, and I tested `brain-query` four days after writing it.
+
+**What to change in Stage 3**
+
+- Ask Claude to list anything not in the SRS or an ADR before it writes code.
+- Update `docs/api.md` in the same PR as the code.
+- Have a different member write the evaluation questions than the one who runs the skill.
+
 ## Relevance to Coinfidential
 
 Stage 3 covers testing and CI, so these changes should be in place before that work starts.
@@ -97,3 +117,4 @@ Stage 3 covers testing and CI, so these changes should be in place before that w
 - [[stage2-ai-session-claude-usage]]: More detail on how we used Claude in Stage 2.
 - [[stage2-ai-session-aditya]]: Aditya's own Stage 2 AI session note.
 - [[stage2-ai-session-subhadeep]]: Subhadeep's own Stage 2 AI session note.
+- [[stage2-ai-session-hardh]]: Hardh's own Stage 2 AI session note.
