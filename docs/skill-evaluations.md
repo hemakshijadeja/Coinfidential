@@ -34,3 +34,39 @@ Two fresh AI agents ingested the same new source, a short capture on paginating 
 - Both notes were longer than the source (about 600 words against 186), even though the skill says a note should be shorter. No check catches this.
 
 **Limits:** This comparison used one source and one run each, so it is a spot check, not a measurement.
+
+## Aditya
+
+**Skill:** `local-check`. **Date:** 2026-11-30.
+
+### Normal run
+
+I ran the five steps from the skill in PowerShell on Windows.
+
+| Step | What I checked | Result |
+| --- | --- | --- |
+| compile | `compileall` exit code 0 | PASS |
+| pytest | `python -m pytest` exit code 0 (180 passed) | PASS |
+| server | `$server.HasExited` was `False` after 3 seconds | PASS |
+| health | `/health` returned `{"status":"ok"}` | PASS |
+| stop | process was gone after `Stop-Process` | PASS |
+
+All five steps reported PASS, which is correct because the project is in a working state.
+
+### Failure case
+
+I started the server with a module that does not exist (`app.missing:app` instead of `app.main:app`) to see if the skill catches it.
+
+| Step | Expected | Got |
+| --- | --- | --- |
+| server | FAIL | FAIL (uvicorn exited with code 3) |
+| health | FAIL | FAIL ("Unable to connect to the remote server") |
+| stop | PASS | PASS (process already gone) |
+
+**Findings**
+
+- The skill caught the broken server, and the health step failed too, so a bad app would not slip through.
+- In the failure case `Stop-Process` printed an error because the process had already exited. The skill still counts this as PASS because it only checks that the process is gone. This is fine, but the error message could confuse someone reading the output.
+- If port 8000 is already used by another server, the health step could pass by calling that server instead. The skill tells you to change the port, but it does not check for this itself.
+
+**Limits:** I tried one failure case and one normal run, so this is a spot check.
