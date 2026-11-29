@@ -40,6 +40,26 @@ This is the Stage 2 review note for [[SB-2]]. Each member adds their own section
 - Record any decision Claude makes in an ADR before merging.
 - Make smaller commits, and test each skill as soon as it is built.
 
+### Aditya
+
+**What worked**
+
+- Writing ADR-0004 before the [[FR-3]] code meant the locking fix followed a decision already on paper.
+- A failing test first: the FR-3 busy test returned `500` before the fix and `503` after it.
+- Running `local-check` for real showed it printed PASS for pytest when pytest had not run.
+
+**What didn't work**
+
+- The storage layer and FR-3 each landed as one large commit, which was hard to review.
+- I found two `local-check` gaps (a busy port 8000, a confusing `Stop-Process` error) but only wrote them down.
+- The [[TQ-7]] evaluation was done on the last night, not when the skill was built.
+
+**What to change in Stage 3**
+
+- Commit the failing test and the fix separately.
+- Evaluate a skill in the same PR that adds it.
+- Fix the port check in `local-check`, or state the limit in the skill.
+
 ## Relevance to Coinfidential
 
 Stage 3 covers testing and CI, so these changes should be in place before that work starts.
@@ -55,3 +75,4 @@ Stage 3 covers testing and CI, so these changes should be in place before that w
 
 - [[stage1-review-retrospective]]: The Stage 1 review and the plan for Stage 2.
 - [[stage2-ai-session-claude-usage]]: More detail on how we used Claude in Stage 2.
+- [[stage2-ai-session-aditya]]: Aditya's own Stage 2 AI session note.
