@@ -130,3 +130,10 @@ Append-only record of changes to the brain, oldest first. Do not edit past entri
 - Notes added: [[stage2-review-retrospective]]
 - Notes updated: none
 - Requirements linked: [[SB-2]], [[SE-2]], [[SE-3]], [[SK-2]], [[SK-3]], [[SK-4]], [[TQ-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]
+
+## [2026-11-30] ingest | Aditya's Stage 2 AI session note
+
+- Source: Aditya's Stage 2 Claude Code sessions, commits 795ad8d to 051c5ef and `docs/skill-evaluations.md`
+- Notes added: [[stage2-ai-session-aditya]]
+- Notes updated: none
+- Requirements linked: [[SE-2]], [[SE-3]], [[SE-6]], [[SK-4]], [[TQ-7]], [[FR-3]]

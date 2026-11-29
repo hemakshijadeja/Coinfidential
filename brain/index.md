@@ -15,6 +15,7 @@ No notes yet.
 - [[stage1-ai-session-setup]]: AI session note on the Stage 1 setup, what worked and what failed. Requirements: [[SB-1]], [[SB-3]], [[SB-4]], [[SB-5]].
 - [[stage1-review-retrospective]]: Stage 1 review with what worked, what did not, Stage 2 changes, deliverable status and the 4-member task breakdown. Requirements: [[SB-2]], [[SE-4]], [[SB-5]], [[SB-6]], [[SE-1]], [[TQ-7]].
 - [[stage2-ai-session-claude-usage]]: AI session note on how we used Claude in Stage 2, what worked and what failed. Requirements: [[SE-2]], [[SE-3]], [[SK-2]], [[SK-3]], [[SK-4]], [[TQ-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
+- [[stage2-ai-session-aditya]]: Aditya's AI session note on using Claude for the database design, storage layer, FR-3 and `local-check` in Stage 2. Requirements: [[SE-2]], [[SE-3]], [[SE-6]], [[SK-4]], [[TQ-7]], [[FR-3]].
 - [[stage2-review-retrospective]]: Stage 2 review, with each member's view of what worked, what didn't and what to change. Requirements: [[SB-2]], [[SE-2]], [[SE-3]], [[SK-2]], [[SK-3]], [[SK-4]], [[TQ-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
 
 ## Resources
