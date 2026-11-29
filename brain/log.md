@@ -123,3 +123,10 @@ Append-only record of changes to the brain, oldest first. Do not edit past entri
 - Notes added: [[stage2-ai-session-claude-usage]]
 - Notes updated: none
 - Requirements linked: [[SE-2]], [[SE-3]], [[SK-2]], [[SK-3]], [[SK-4]], [[TQ-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]
+
+## [2026-11-30] review | Stage 2 review note
+
+- Source: PRs #14 to #33 and Hemakshi's view of Stage 2
+- Notes added: [[stage2-review-retrospective]]
+- Notes updated: none
+- Requirements linked: [[SB-2]], [[SE-2]], [[SE-3]], [[SK-2]], [[SK-3]], [[SK-4]], [[TQ-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]
