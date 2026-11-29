@@ -64,3 +64,20 @@ class TransferOut(BaseModel):
     amount: int
     currency: Currency
     created_at: str
+
+
+class ReversalOut(BaseModel):
+    reversal_id: int
+    reverses: int
+    amount: int
+    currency: Currency
+    created_at: str
+
+
+class TransferDetails(BaseModel):
+    transfer_id: int
+    from_wallet_id: int
+    to_wallet_id: int
+    amount: int
+    currency: Currency
+    reversed_by: int | None
