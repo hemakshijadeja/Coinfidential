@@ -4,6 +4,10 @@
 # Python
 __pycache__/
 .venv/
+# Coverage data from pytest --cov
+.coverage
+.coverage.*
+htmlcov/
 
 # SQLite databases, including the sidecar files created by WAL mode
 *.db

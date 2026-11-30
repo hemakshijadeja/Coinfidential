@@ -31,7 +31,7 @@ jobs:
         run: ruff check .
 
       - name: Run tests
-        run: pytest
+        run: pytest --cov=app --cov-report=term-missing
 
       - name: Scan for secrets
         run: python scripts/scan_secrets.py

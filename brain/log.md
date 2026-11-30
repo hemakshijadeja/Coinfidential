@@ -172,3 +172,17 @@ Append-only record of changes to the brain, oldest first. Do not edit past entri
 - Notes added: none
 - Notes updated: [[stage2-review-retrospective]]
 - Requirements linked: [[FR-5]]
+
+## [2026-11-30] ingest | Hemakshi's Stage 3 AI session note
+
+- Source: Hemakshi's Stage 3 Claude Code session, `docs/testing/`, `tests/system/` and `.github/workflows/ci.yml`
+- Notes added: [[stage3-ai-session-hemakshi]]
+- Notes updated: none
+- Requirements linked: [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-8]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]
+
+## [2026-11-30] review | Stage 3 review note with Hemakshi's section
+
+- Source: Hemakshi's view of Stage 3 and [[stage3-ai-session-hemakshi]]
+- Notes added: [[stage3-review-retrospective]]
+- Notes updated: none
+- Requirements linked: [[SB-2]], [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-8]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]
