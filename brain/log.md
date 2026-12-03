@@ -186,3 +186,17 @@ Append-only record of changes to the brain, oldest first. Do not edit past entri
 - Notes added: [[stage3-review-retrospective]]
 - Notes updated: none
 - Requirements linked: [[SB-2]], [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-8]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]
+
+## [2026-12-01] ingest | Subhadeep's Stage 3 AI session note
+
+- Source: Subhadeep's Stage 3 Claude Code session, `tests/unit/`, `.claude/skills/simulate-transfer/`, `scripts/simulate_transfer.py`, `scripts/evaluate_simulate_transfer.py` and `docs/skill-evaluations.md`
+- Notes added: [[stage3-ai-session-subhadeep]]
+- Notes updated: none
+- Requirements linked: [[TQ-1]], [[TQ-6]], [[TQ-7]], [[TQ-8]], [[SK-5]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]
+
+## [2026-12-01] review | Subhadeep's section in the Stage 3 review
+
+- Source: Subhadeep's view of Stage 3 and [[stage3-ai-session-subhadeep]]
+- Notes added: none
+- Notes updated: [[stage3-review-retrospective]]
+- Requirements linked: [[TQ-1]], [[TQ-6]], [[TQ-7]], [[SK-5]]
