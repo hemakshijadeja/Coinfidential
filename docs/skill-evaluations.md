@@ -139,3 +139,45 @@ The answers were: `BEGIN IMMEDIATE` with a busy timeout for question 1, integer 
 - Question 1 is the example question in the skill's own `SKILL.md`, so it was an easy one to pass.
 
 **Limits:** The same Claude session wrote the questions, the checks and the answers, and each question was asked once. This is a spot check.
+
+## Stage 3 - Subhadeep: simulate-transfer
+
+**Skill:** `simulate-transfer` (SK-5). **Date:** 2026-12-01.
+
+### Setup
+
+The skill runs `scripts/simulate_transfer.py`, so I wrote `scripts/evaluate_simulate_transfer.py` to call the same `run()` function, in the same style as `evaluate_brain_query.py`. It does two kinds of runs:
+
+- **Normal runs:** the system is correct, so all 6 steps (setup, transfer, retry, concurrent, reversal, reconcile) must PASS. It runs 3 times, because the concurrent step uses 8 threads and could be flaky.
+- **Fault runs:** one thing is broken on purpose and the right step must FAIL, while the steps before it still PASS. This is the control, like the bad answers for `brain-query`.
+
+| Fault | How it is added | Step that must FAIL |
+| --- | --- | --- |
+| Idempotency key forgotten | `get_idempotency` and `save_idempotency` do nothing | `retry` |
+| Debit without balance check | `debit` runs a plain UPDATE with no `balance >= amount` guard | `concurrent` |
+| Balance tampered | Ravi's balance is raised by 500 in the database just before the check, with no ledger entry | `reconcile` |
+| One-sided ledger entry | A credit of 50 with no matching debit, and Ravi's balance raised to match | `reconcile` |
+
+The script also checks that each run deletes its temporary folder and that the real `coinfidential.db` is never created or changed. The faults only exist inside the evaluation run, so no app code was changed.
+
+### Results
+
+Command: `python scripts/evaluate_simulate_transfer.py` (exit code 0, 15 of 15 checks passed).
+
+| Run | Result |
+| --- | --- |
+| Normal runs 1 to 3 | 6 of 6 steps PASS each time, temporary folder deleted |
+| Idempotency key forgotten | `retry` FAIL: "retry returned a different transfer id, so the money moved twice" |
+| Debit without balance check | `concurrent` FAIL: "8 payments succeeded, expected 4" |
+| Balance tampered | `reconcile` FAIL: `wallet_balance` problem, stored 1100 against ledger 600 |
+| One-sided ledger entry | `reconcile` FAIL: `currency_totals` (debits 2200, credits 2250) and `transaction_balance` problems |
+| Real `coinfidential.db` | Not created or changed |
+
+**Findings**
+
+- Every fault was caught at the right step, and the steps before it still passed, so the report points to where the problem is.
+- With the unguarded debit, Asha's wallet went to -200, but the final `reconcile` step still passed. This is correct for FR-5, because the ledger entries still match the balances. It does mean only the `concurrent` step catches an overdraft. The skill could add a check that no user wallet is negative at the end.
+- With the forgotten key, only `retry` failed. The money moved twice, but every movement was recorded, so the ledger stayed balanced. The `concurrent` step adapted to the lower balance and passed with 2 of 8 payments. So the retry step is the only thing that catches a broken idempotency key.
+- The tampered balance and the one-sided entry were both caught by the reconciliation check, which shows the last step is doing real work and is not just calling the endpoint.
+
+**Limits:** I chose the faults myself, and each fault run happened once. The three normal runs all gave the same result, but that does not prove the concurrent step can never be flaky on a slower machine. This is a spot check.

@@ -9,7 +9,7 @@ created: 2026-11-30
 source:
   - "Git history of this repository, branch test/stage3-system-tests-and-plan"
   - "Each member's own view of Stage 3"
-related_requirements: [SB-2, TQ-3, TQ-4, TQ-5, TQ-8, FR-1, FR-2, FR-3, FR-4, FR-5]
+related_requirements: [SB-2, TQ-1, TQ-3, TQ-4, TQ-5, TQ-6, TQ-7, TQ-8, SK-5, FR-1, FR-2, FR-3, FR-4, FR-5]
 ---
 
 # Stage 3 Review and Retrospective
@@ -40,6 +40,25 @@ This is the Stage 3 review note for [[SB-2]]. Each member adds their own section
 - Move the old test files into the four test folders from the test plan.
 - Keep the slow tests from making CI too slow.
 
+### Subhadeep
+
+**What worked**
+
+- 38 unit tests in `tests/unit/` cover integer money maths, rejecting floats and fractions, ledger balance checks and idempotency fingerprints, without repeating existing tests ([[TQ-1]], [[TQ-6]]).
+- The `simulate-transfer` skill ([[SK-5]]) runs the whole money flow on a temporary database and prints PASS or FAIL for each step.
+- Its evaluation passed 15 of 15 checks. It caught each of four faults I added on purpose at the right step ([[TQ-7]]).
+
+**What didn't work**
+
+- The unit tests found no bugs, so the defect log is still empty.
+- The final reconcile step does not catch an overdraft or a broken idempotency key, because the ledger still matches the balances. Only one earlier step catches each.
+- Claude's code failed `ruff` twice, and the sample output in `SKILL.md` was guessed before the first run.
+
+**What to change**
+
+- Add a "no user wallet is negative" check at the end of `simulate-transfer`.
+- Have another member review my unit tests, skill and evaluation, because one Claude session wrote all three. Details are in [[stage3-ai-session-subhadeep]].
+
 ## Relevance to Coinfidential
 
 Stage 4 is the live demonstration, so the test suite and CI need to be in good shape before it.
@@ -47,13 +66,15 @@ Stage 4 is the live demonstration, so the test suite and CI need to be in good s
 ## Requirements
 
 - [[SB-2]]: This is the Stage 3 review note.
-- [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-8]]: The testing work reviewed here.
-- [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]: The features the system tests cover.
+- [[TQ-1]], [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-6]], [[TQ-8]]: The testing work reviewed here.
+- [[TQ-7]], [[SK-5]]: The `simulate-transfer` skill and its evaluation.
+- [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]: The features the system tests and the skill cover.
 
 ## Related notes
 
 - [[stage2-review-retrospective]]: The Stage 2 review and the plan for Stage 3.
 - [[stage3-ai-session-hemakshi]]: Hemakshi's own Stage 3 AI session note.
+- [[stage3-ai-session-subhadeep]]: Subhadeep's own Stage 3 AI session note.
 
 ## Open questions
 
