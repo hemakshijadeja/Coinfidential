@@ -1,0 +1,32 @@
+meta {
+  name: 03 Create Ravi account
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/accounts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "name": "Ravi",
+    "wallets": [
+      { "currency": "INR", "starting_balance": 0 }
+    ]
+  }
+}
+
+vars:post-response {
+  ravi_wallet_id: res.body.wallets[0].wallet_id
+}
+
+assert {
+  res.status: eq 201
+}

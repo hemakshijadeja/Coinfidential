@@ -1,0 +1,35 @@
+meta {
+  name: 04 Transfer 2500 from Asha to Ravi
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/transfers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{asha_token}}
+}
+
+headers {
+  Idempotency-Key: demo-transfer-001
+}
+
+body:json {
+  {
+    "from_wallet_id": {{asha_wallet_id}},
+    "to_wallet_id": {{ravi_wallet_id}},
+    "amount": 2500
+  }
+}
+
+vars:post-response {
+  transfer_id: res.body.transfer_id
+}
+
+assert {
+  res.status: eq 201
+}
