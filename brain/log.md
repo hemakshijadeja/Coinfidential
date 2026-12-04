@@ -200,3 +200,17 @@ Append-only record of changes to the brain, oldest first. Do not edit past entri
 - Notes added: none
 - Notes updated: [[stage3-review-retrospective]]
 - Requirements linked: [[TQ-1]], [[TQ-6]], [[TQ-7]], [[SK-5]]
+
+## [2026-12-04] ingest | Aditya's Stage 3 AI session note
+
+- Source: Aditya's Stage 3 Claude Code session, `tests/integration/`, `app/storage/schema.sql`, `docs/testing/defect-log.md` and `docs/testing/ci-results.md`
+- Notes added: [[stage3-ai-session-aditya]]
+- Notes updated: none
+- Requirements linked: [[TQ-2]], [[TQ-4]], [[TQ-5]], [[TQ-8]], [[NFR-1]], [[NFR-6]], [[SK-4]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]
+
+## [2026-12-04] review | Aditya's section in the Stage 3 review
+
+- Source: Aditya's view of Stage 3 and [[stage3-ai-session-aditya]]
+- Notes added: none
+- Notes updated: [[stage3-review-retrospective]]
+- Requirements linked: [[NFR-1]], [[TQ-2]], [[TQ-4]], [[TQ-5]], [[TQ-8]], [[FR-4]]

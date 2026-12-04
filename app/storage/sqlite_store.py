@@ -24,7 +24,8 @@ def connect(path: str | Path) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
-    # Needed so INSERT OR REPLACE fires the ledger_no_delete trigger.
+    # Makes INSERT OR REPLACE fire the ledger_no_delete trigger too. The no_replace
+    # triggers in schema.sql block it even on connections without this (D-01).
     conn.execute("PRAGMA recursive_triggers=ON")
     conn.execute("PRAGMA synchronous=FULL")
     conn.execute(f"PRAGMA busy_timeout={BUSY_TIMEOUT_MS}")

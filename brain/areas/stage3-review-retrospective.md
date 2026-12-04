@@ -9,7 +9,7 @@ created: 2026-11-30
 source:
   - "Git history of this repository, branch test/stage3-system-tests-and-plan"
   - "Each member's own view of Stage 3"
-related_requirements: [SB-2, TQ-1, TQ-3, TQ-4, TQ-5, TQ-6, TQ-7, TQ-8, SK-5, FR-1, FR-2, FR-3, FR-4, FR-5]
+related_requirements: [SB-2, TQ-1, TQ-2, TQ-3, TQ-4, TQ-5, TQ-6, TQ-7, TQ-8, SK-5, NFR-1, FR-1, FR-2, FR-3, FR-4, FR-5]
 ---
 
 # Stage 3 Review and Retrospective
@@ -59,6 +59,26 @@ This is the Stage 3 review note for [[SB-2]]. Each member adds their own section
 - Add a "no user wallet is negative" check at the end of `simulate-transfer`.
 - Have another member review my unit tests, skill and evaluation, because one Claude session wrote all three. Details are in [[stage3-ai-session-subhadeep]].
 
+### Aditya
+
+**What worked**
+
+- 52 integration tests in `tests/integration/` cover rollback at every step of a transfer, a reversal and a wallet creation ([[NFR-1]], [[TQ-2]]), WAL mode, the append-only triggers ([[FR-4]]) and a fresh database for each test ([[TQ-5]]).
+- The concurrency tests use real threads with one connection each ([[TQ-4]]). They passed 10 runs in a row in about 4 to 7 seconds.
+- I found and fixed a real bug, D-01: `INSERT OR REPLACE` on a plain sqlite3 connection could rewrite a ledger entry. It is the first row in the [[TQ-8]] defect log, with a regression test.
+
+**What didn't work**
+
+- Claude's first versions had small mistakes: helpers imported from `conftest.py`, a guessed WAL filename and a `ruff` error.
+- Most of the concurrency scenarios already existed as HTTP tests, so the new ones overlap with them.
+- The full suite now takes about 2 minutes on our laptop, mostly because of the two existing 300-check FR-5 tests.
+
+**What to change**
+
+- Move `tests/test_fr3_concurrency.py` into `tests/integration/`, as the test plan says.
+- Use fewer checks in the slow FR-5 tests to keep CI fast.
+- Update the Stage 3 summary in `docs/testing/ci-results.md`, which still says 246 tests and no defects. Details are in [[stage3-ai-session-aditya]].
+
 ## Relevance to Coinfidential
 
 Stage 4 is the live demonstration, so the test suite and CI need to be in good shape before it.
@@ -66,7 +86,8 @@ Stage 4 is the live demonstration, so the test suite and CI need to be in good s
 ## Requirements
 
 - [[SB-2]]: This is the Stage 3 review note.
-- [[TQ-1]], [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-6]], [[TQ-8]]: The testing work reviewed here.
+- [[TQ-1]], [[TQ-2]], [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-6]], [[TQ-8]]: The testing work reviewed here.
+- [[NFR-1]]: The rollback tests in `tests/integration/`.
 - [[TQ-7]], [[SK-5]]: The `simulate-transfer` skill and its evaluation.
 - [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]: The features the system tests and the skill cover.
 
@@ -75,6 +96,7 @@ Stage 4 is the live demonstration, so the test suite and CI need to be in good s
 - [[stage2-review-retrospective]]: The Stage 2 review and the plan for Stage 3.
 - [[stage3-ai-session-hemakshi]]: Hemakshi's own Stage 3 AI session note.
 - [[stage3-ai-session-subhadeep]]: Subhadeep's own Stage 3 AI session note.
+- [[stage3-ai-session-aditya]]: Aditya's own Stage 3 AI session note.
 
 ## Open questions
 
