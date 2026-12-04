@@ -1,0 +1,19 @@
+meta {
+  name: 12 Reconciliation with a user token (403)
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{base_url}}/admin/reconcile
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{ravi_token}}
+}
+
+assert {
+  res.status: eq 403
+}

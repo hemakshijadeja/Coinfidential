@@ -2,6 +2,38 @@
 
 All the main changes to Coinfidential are listed here.
 
+## v1.0.0 - Stage 4
+
+Stage 4 was the final review. We got the project ready for the live demo and the final submission.
+
+### Added
+
+- Added `scripts/issue_token.py`, which makes admin and user tokens for the demo. Only the token's hash is saved, and the token is printed once.
+- Added `scripts/export_openapi.py`, which writes the API schema to `docs/openapi.json`.
+- Added tests for the token script (`tests/test_issue_token.py`) and a test that fails if `docs/openapi.json` is out of date (`tests/test_openapi.py`).
+- Added a Bruno collection for the live demo (`demo/bruno/`), with 12 requests that go through FR-1 to FR-5, and steps for running it (`demo/README.md`).
+- Wrote the user guide (`docs/user-guide.md`), with examples and common errors.
+- Wrote the live demo script (`docs/demo-script.md`), with the running order and who presents each part.
+- Wrote the FR-3 walkthrough from brain note to ADR, code and test (`docs/walkthrough-fr-3.md`).
+- Ran the evaluations for all five skills again, and ran `local-check` and `simulate-transfer`, before the final submission (`docs/skill-evaluations.md`).
+- Recorded the final test results: 504 tests passed with 97% coverage (`docs/testing/ci-results.md`).
+- Added the files in the paths the course submissions ask for:
+  - `skills/`: all five skills, with the brain skills in `skills/brain/`. `scripts/sync_skills.py` copies them to `.claude/skills/` for Claude Code.
+  - `docs/testing.md`: one testing document with the plan, 36 main test cases, the execution results (508 tests passed, 97% coverage) and the skill evaluation results.
+  - `docs/traceability.md`: the full traceability matrix, from requirement to issue, PR, test, skill and brain note.
+  - `docs/design.md`: the design summary, a list of every UML and ER diagram, and a new class diagram.
+- Added `tests/test_validate_skills.py`.
+
+### Changed
+
+- Added `get_account` to the `WalletStore` interface and to `SqliteStore`, so the token script can check that an account exists.
+- Rewrote the README with the features, how to get tokens, how to run the demo, the skills and a list of the docs.
+- Updated `AGENTS.md` to say the project is at Stage 4, and to explain the `skills/` layout and the sync script.
+- Moved the defect log from `docs/testing/defect-log.md` to `docs/defects.md`.
+- `validate_skills.py` now checks the skills in `skills/` and fails if `.claude/skills/` is out of sync.
+- Added the `tokens` table to the ER diagram, and updated the start of `docs/architecture.md` now that the code is built.
+- Updated the SRS: SE-7 and SB-2 now point to the Stage 4 docs, Stage 4 is marked done in the roadmap, and the known gaps are up to date.
+
 ## v0.3.0 - Stage 3
 
 Stage 3 was about testing. We wrote tests at every level and evaluated all five skills.

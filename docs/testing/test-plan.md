@@ -17,7 +17,7 @@ Some requirements apply to every level:
 - **TQ-5:** each test gets a fresh SQLite file database from the `store` fixture in `tests/conftest.py`. We use a file instead of `:memory:` because `:memory:` ignores WAL mode.
 - **TQ-6:** money is always an integer in minor units. Unit tests check the maths, and security tests check that fractional amounts are rejected.
 - **TQ-7:** skill evaluations, such as the simulate-transfer skill, are recorded before each stage submission.
-- **TQ-8:** every significant defect goes in [defect-log.md](defect-log.md) with a regression test that would have caught it.
+- **TQ-8:** every significant defect goes in [docs/defects.md](../defects.md) with a regression test that would have caught it.
 
 ## Folder layout
 

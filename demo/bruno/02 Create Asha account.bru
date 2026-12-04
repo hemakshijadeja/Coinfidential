@@ -1,0 +1,32 @@
+meta {
+  name: 02 Create Asha account
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/accounts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "name": "Asha",
+    "wallets": [
+      { "currency": "INR", "starting_balance": 100000 }
+    ]
+  }
+}
+
+vars:post-response {
+  asha_wallet_id: res.body.wallets[0].wallet_id
+}
+
+assert {
+  res.status: eq 201
+}

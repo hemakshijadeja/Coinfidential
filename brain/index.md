@@ -24,6 +24,11 @@ No notes yet.
 - [[stage3-ai-session-aditya]]: Aditya's AI session note on using Claude for the integration and concurrency tests, defect D-01 and `local-check` in Stage 3. Requirements: [[TQ-2]], [[TQ-4]], [[TQ-5]], [[TQ-8]], [[NFR-1]], [[NFR-6]], [[SK-4]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
 - [[stage3-ai-session-hardh]]: Hardh's AI session note on using Claude for the security tests, the full skill evaluation run and the SRS, changelog and CI results updates in Stage 3. Requirements: [[TQ-4]], [[TQ-6]], [[TQ-7]], [[NFR-5]], [[NFR-7]], [[NFR-8]], [[SK-1]], [[SK-2]], [[SK-3]], [[SK-4]], [[SK-5]], [[SE-5]].
 - [[stage3-review-retrospective]]: Stage 3 review, with each member's view of what worked, what didn't and what to change. Requirements: [[SB-2]], [[TQ-1]], [[TQ-2]], [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-6]], [[TQ-7]], [[TQ-8]], [[SK-5]], [[NFR-1]], [[NFR-5]], [[NFR-7]], [[NFR-8]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
+- [[stage4-ai-session-hemakshi]]: Hemakshi's AI session note on using Claude for the user guide and the `brain-query` demo in Stage 4. Requirements: [[SE-7]], [[SK-3]], [[SB-2]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
+- [[stage4-ai-session-aditya]]: Aditya's AI session note on using Claude for the FR-3 walkthrough and the live `local-check` run in Stage 4. Requirements: [[FR-3]], [[SE-3]], [[SE-5]], [[SK-4]], [[TQ-2]], [[TQ-4]], [[SB-2]].
+- [[stage4-ai-session-subhadeep]]: Subhadeep's AI session note on using Claude for the final skill evaluation run, the Stage 4 SRS update and the `simulate-transfer` demo. Requirements: [[TQ-7]], [[SK-1]], [[SK-2]], [[SK-3]], [[SK-4]], [[SK-5]], [[SE-7]], [[SB-2]].
+- [[stage4-ai-session-hardh]]: Hardh's AI session note on using Claude for the token script, the Bruno collection and the first two parts of the live demo in Stage 4. Requirements: [[FR-1]], [[FR-2]], [[FR-4]], [[FR-5]], [[NFR-5]], [[NFR-7]], [[SE-7]], [[SB-2]].
+- [[stage4-review-retrospective]]: Stage 4 and whole-project review, with a summary of Stages 1 to 4 and each member's view of what worked, what didn't and what to change. Requirements: [[SB-2]], [[SE-5]], [[SE-7]], [[SK-3]], [[SK-4]], [[SK-5]], [[TQ-1]], [[TQ-7]], [[NFR-5]], [[NFR-8]], [[NFR-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
 
 ## Resources
 

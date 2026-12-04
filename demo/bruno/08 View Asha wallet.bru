@@ -1,0 +1,20 @@
+meta {
+  name: 08 View Asha wallet
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{base_url}}/wallets/{{asha_wallet_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{asha_token}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.balance: eq 97500
+}
