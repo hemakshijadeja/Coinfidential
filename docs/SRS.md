@@ -18,6 +18,7 @@ Repository: [github.com/hemakshijadeja/Coinfidential](https://github.com/hemaksh
 | Hemakshi Jadeja | 2026-11-09 | Formal review and approval in PR #5 | 1.0 approved |
 | Aditya Bhat | 2026-11-09 | Added business rules, appendices and the PR review record | 1.0 approved |
 | Aditya Bhat | 2026-11-15 | Simplified the language, removed API definitions, and added use case and sequence diagrams, following TA feedback | 1.0 approved |
+| Hardh Kava | 2026-12-04 | Stage 3 update: test files and Stage 2 and 3 pull requests in the traceability matrix, current status of the skills and tests, roadmap and known gaps | 1.0 approved |
 
 ## 1. Introduction
 
@@ -398,29 +399,29 @@ Agent skills are written instructions that let an AI assistant carry out a task 
 
 | ID | Skill | What it does | Due | Status | Cited notes (SB-3) |
 | --- | --- | --- | --- | --- | --- |
-| SK-1 | `brain-ingest` | Turns new research into a linked note in the knowledge base, and updates its index and log | Stage 1 | Built | [[double-entry-bookkeeping-principles]], [[stage1-ai-session-setup]] |
-| SK-2 | `brain-refine` | Reorganizes notes into the right folders, merges duplicates and fixes broken links | Stage 2 | Not started | [[stage1-review-retrospective]] |
-| SK-3 | `brain-query` | Answers questions and drafts documents, such as ADRs, citing the notes it used | Stage 2 | Not started | [[ledger-reconciliation-algorithms]] |
-| SK-4 | `local-check` | "Confirm that the project works on a team member's machine": builds it, runs the tests, starts the server and calls it, then reports each step | Stage 2 | Not started | [[provider-interface-isolation]] |
-| SK-5 | `simulate-transfer` | "Run a complete product workflow and verify ledger consistency": creates two wallets, transfers money, tests simultaneous payments, then runs the ledger check | Stage 3 | Not started | [[race-conditions-and-optimistic-locking]], [[idempotent-api-design-patterns]] |
+| SK-1 | `brain-ingest` | Turns new research into a linked note in the knowledge base, and updates its index and log | Stage 1 | Built and evaluated in Stages 1, 2 and 3 | [[double-entry-bookkeeping-principles]], [[stage1-ai-session-setup]] |
+| SK-2 | `brain-refine` | Reorganizes notes into the right folders, merges duplicates and fixes broken links | Stage 2 | Built and evaluated in Stages 2 and 3 | [[stage1-review-retrospective]] |
+| SK-3 | `brain-query` | Answers questions and drafts documents, such as ADRs, citing the notes it used | Stage 2 | Built and evaluated in Stages 2 and 3 | [[ledger-reconciliation-algorithms]] |
+| SK-4 | `local-check` | "Confirm that the project works on a team member's machine": builds it, runs the tests, starts the server and calls it, then reports each step | Stage 2 | Built and evaluated in Stages 2 and 3 | [[provider-interface-isolation]] |
+| SK-5 | `simulate-transfer` | "Run a complete product workflow and verify ledger consistency": creates two wallets, transfers money, tests simultaneous payments, then runs the ledger check | Stage 3 | Built and evaluated in Stage 3 | [[race-conditions-and-optimistic-locking]], [[idempotent-api-design-patterns]] |
 
 Each skill shall work only on test data, and its results shall be checked by the team's validation scripts.
 
 ### 6.2 Testing and Quality (TQ-1 to TQ-8)
 
-The product tests below are planned, because the features are not built yet. The automated checks for the repository already run on every change.
+All the tests below were written in Stage 3 and run on every change. The test plan, `docs/testing/test-plan.md`, explains each level, and `docs/testing/ci-results.md` records the results.
 
 | ID | Requirement, from the course documents | How it will be verified | Status |
 | --- | --- | --- | --- |
-| TQ-1 | Unit tests for accounting calculations, ledger balance assertions, and idempotency key hashing | Small tests of the money rules and request fingerprints | Planned |
-| TQ-2 | Integration tests verifying database transactions and database rollback behavior on simulated transfer failures | Force a failure at each step, and confirm nothing changed | Planned |
-| TQ-3 | System (end-to-end) tests for each of FR-1 to FR-5 | Test each feature's acceptance criteria through the API | Planned |
-| TQ-4 | Negative tests: negative balance attempts, insufficient funds, invalid idempotency payloads, malformed IDs, and simultaneous concurrent transfers (proving race safety) | The security tests below, plus simultaneous payment tests | Planned |
-| TQ-5 | CI tests shall run against an isolated test database (e.g., an in-memory or fresh local database instance) on every push | Give each test a fresh database | Automated checks run, database setup planned |
-| TQ-6 | The system shall prevent floating-point rounding errors. Test that monetary amounts are strictly handled using integer minor units (e.g., cents/paise) or exact decimal types | Reject fractional amounts, and test repeated balance updates | Planned |
-| TQ-7 | Skill evaluations shall run before each stage submission. Record results in the test documentation | Section 6.3 records Stage 1 | Stage 1 partly done |
-| TQ-8 | Maintain and update tests as the system changes. Each significant defect gets a regression test | A defect log from Stage 3 | Planned |
-| Security Testing | Input validation (all API parameters), Negative amount prevention (preventing users from sending negative values to inflate balances) | The security tests below | Planned |
+| TQ-1 | Unit tests for accounting calculations, ledger balance assertions, and idempotency key hashing | Small tests of the money rules and request fingerprints | Done (Stage 3) |
+| TQ-2 | Integration tests verifying database transactions and database rollback behavior on simulated transfer failures | Force a failure at each step, and confirm nothing changed | Done (Stage 3) |
+| TQ-3 | System (end-to-end) tests for each of FR-1 to FR-5 | Test each feature's acceptance criteria through the API | Done (Stage 3) |
+| TQ-4 | Negative tests: negative balance attempts, insufficient funds, invalid idempotency payloads, malformed IDs, and simultaneous concurrent transfers (proving race safety) | The security tests below, plus simultaneous payment tests | Done (Stage 3) |
+| TQ-5 | CI tests shall run against an isolated test database (e.g., an in-memory or fresh local database instance) on every push | Give each test a fresh database | Done: every test gets a fresh file database, and CI runs on every push |
+| TQ-6 | The system shall prevent floating-point rounding errors. Test that monetary amounts are strictly handled using integer minor units (e.g., cents/paise) or exact decimal types | Reject fractional amounts, and test repeated balance updates | Done (Stage 3) |
+| TQ-7 | Skill evaluations shall run before each stage submission. Record results in the test documentation | Section 6.3 records Stage 1, and `docs/skill-evaluations.md` records Stages 2 and 3 | Done for Stages 1 to 3 |
+| TQ-8 | Maintain and update tests as the system changes. Each significant defect gets a regression test | A defect log from Stage 3 | Done: defect log started, 1 defect fixed with a regression test |
+| Security Testing | Input validation (all API parameters), Negative amount prevention (preventing users from sending negative values to inflate balances) | The security tests below | Done (Stage 3) |
 
 **Security tests.** The system must reject, without any internal error or change to balances:
 
@@ -450,9 +451,9 @@ The team evaluated `brain-ingest` (SK-1) on 2026-11-09 with the script `scripts/
 
 | Stage | Main deliverables | Status |
 | --- | --- | --- |
-| 1: Requirements | SRS, the knowledge base with at least 10 research notes, `AGENTS.md`, and the repository with automated checks | Done, except the skill comparison |
-| 2: Design | Architecture and design documents, diagrams, the `brain-refine` and `brain-query` skills, and a first `local-check` | Not started |
-| 3: Testing | Test plan and results, the `simulate-transfer` skill, and a defect log | Not started |
+| 1: Requirements | SRS, the knowledge base with at least 10 research notes, `AGENTS.md`, and the repository with automated checks | Done. The skill comparison was done in Stage 2 |
+| 2: Design | Architecture and design documents, diagrams, the `brain-refine` and `brain-query` skills, and a first `local-check` | Done |
+| 3: Testing | Test plan and results, the `simulate-transfer` skill, and a defect log | Done |
 | 4: Review | Live demonstration of all features and skills, and a final release | Not started |
 
 The course sets no separate build stage, so the team plans to build FR-1 to FR-5 during Stage 2 and early Stage 3. Dates are still to be set (Appendix C).
@@ -470,50 +471,53 @@ Stage 1 work comes from the project history. Later owners are proposals for the 
 
 #### 6.4.3 Traceability Matrix (SE-5)
 
-This matrix links each requirement to its GitHub issue, pull request (PR), tests, skills and research. Each group of requirements has one tracking issue: #7 (FR), #8 (NFR), #9 (SK), #10 (TQ and Security Testing), #11 (SE) and #12 (SB). "Planned" means the work has not started.
+This matrix links each requirement to its GitHub issue, pull requests (PRs), tests, skills and research. Each group of requirements has one tracking issue: #7 (FR), #8 (NFR), #9 (SK), #10 (TQ and Security Testing), #11 (SE) and #12 (SB).
 
-| Requirement ID | GitHub Issue | PR | Test ID (TQ-*) | Skill (SK-*) | Brain Note |
+- **PR:** Stage 1 PRs are #1 to #6, Stage 2 PRs are #13 to #41, and Stage 3 PRs are #42 (system tests and test plan), #43 (unit tests and `simulate-transfer`) and #44 (integration and concurrency tests). "Pending" means Hardh's Stage 3 PR with the security tests and the skill evaluations, which is not merged yet.
+- **Tests:** test files in `tests/`. The name shows the folder: `test_unit_*` is in `tests/unit/`, `test_integration_*` in `tests/integration/`, `test_system_*` in `tests/system/` and `test_security_*` in `tests/security/`. The rest are in `tests/`. Skills and the brain are checked by scripts in `scripts/` instead (TQ-7, SB-1, SB-3).
+
+| Requirement ID | GitHub Issue | PR | Tests | Skill (SK-*) | Brain Note |
 | --- | --- | --- | --- | --- | --- |
-| FR-1 | #7 | #1 research | TQ-1, TQ-3, TQ-4, TQ-6 | SK-5 | [[double-entry-bookkeeping-principles]] |
-| FR-2 | #7 | #3 research | TQ-1, TQ-2, TQ-3, TQ-4 | SK-5 | [[idempotent-api-design-patterns]] |
-| FR-3 | #7 | #2 research | TQ-2, TQ-3, TQ-4 | SK-5 | [[race-conditions-and-optimistic-locking]] |
-| FR-4 | #7 | #3 research | TQ-2, TQ-3, TQ-4 | SK-4 | [[immutable-audit-trail-and-reversals]] |
-| FR-5 | #7 | #3 research | TQ-1, TQ-3 | SK-5 | [[ledger-reconciliation-algorithms]] |
-| NFR-1 | #8 | #2 research | TQ-2 | SK-4 | [[sqlite-acid-and-wal-concurrency]] |
-| NFR-2 | #8 | #2 research | TQ-3, TQ-4 | SK-5 | [[race-conditions-and-optimistic-locking]] |
-| NFR-3 | #8 | #1 research | TQ-1, TQ-6 | SK-4 | [[integer-minor-units-money-math]] |
-| NFR-4 | #8 | #3 research | TQ-3, TQ-4 | SK-4 | [[immutable-audit-trail-and-reversals]] |
-| NFR-5 | #8 | #4 research | TQ-4 | SK-4 | [[financial-api-security-and-validation]] |
-| NFR-6 | #8 | #2 research | TQ-5 | SK-4 | [[provider-interface-isolation]] |
-| NFR-7 | #8 | #2 research | TQ-1, TQ-2 | SK-4 | [[provider-interface-isolation]] |
-| NFR-8 | #8 | #1 research | TQ-3, TQ-4 | SK-4 | [[rest-api-error-handling-and-status-codes]] |
-| SK-1 | #9 | #1 built | TQ-7 | SK-1 | [[agent-skills-and-second-brain-architecture]] |
-| SK-2 | #9 | Planned | TQ-7 | SK-2 | [[agent-skills-and-second-brain-architecture]] |
-| SK-3 | #9 | Planned | TQ-7 | SK-3 | [[agent-skills-and-second-brain-architecture]] |
-| SK-4 | #9 | Planned | TQ-7 | SK-4 | [[agent-skills-and-second-brain-architecture]] |
-| SK-5 | #9 | Planned | TQ-7 | SK-5 | [[ledger-reconciliation-algorithms]] |
-| TQ-1 | #10 | Planned | TQ-1 | SK-4 | [[idempotent-api-design-patterns]] |
-| TQ-2 | #10 | Planned | TQ-2 | SK-4 | [[sqlite-acid-and-wal-concurrency]] |
-| TQ-3 | #10 | Planned | TQ-3 | SK-4, SK-5 | [[rest-api-error-handling-and-status-codes]] |
-| TQ-4 | #10 | Planned | TQ-4 | SK-4, SK-5 | [[financial-api-security-and-validation]] |
-| TQ-5 | #10 | #1 checks | TQ-5 | SK-4 | [[provider-interface-isolation]] |
-| TQ-6 | #10 | Planned | TQ-6 | SK-4 | [[integer-minor-units-money-math]] |
-| TQ-7 | #10 | #5, #6 | TQ-7 | SK-1 | [[agent-skills-and-second-brain-architecture]] |
-| TQ-8 | #10 | Planned | TQ-8 | SK-4 | [[stage1-review-retrospective]] |
-| Security Testing | #10 | #4 research | TQ-4 | SK-4 | [[financial-api-security-and-validation]] |
-| SE-1 | #11 | #5, #6 | Not applicable | SK-3 | [[stage1-review-retrospective]] |
-| SE-2 | #11 | Planned | Not applicable | SK-3 | [[stage1-review-retrospective]] |
-| SE-3 | #11 | Planned | Not applicable | SK-3 | [[stage1-review-retrospective]] |
-| SE-4 | #11 | #4, #5, #6 | Not applicable | None | [[stage1-review-retrospective]] |
-| SE-5 | #11 | #5, #6 | Not applicable | None | [[stage1-review-retrospective]] |
-| SE-6 | #11 | #2 research | TQ-1, TQ-2 | SK-4 | [[provider-interface-isolation]] |
-| SE-7 | #11 | Planned | TQ-3 | None | [[rest-api-error-handling-and-status-codes]] |
-| SB-1 | #12 | #1 | TQ-7 | SK-1, SK-2 | [[agent-skills-and-second-brain-architecture]] |
-| SB-2 | #12 | #1, #4 | Not applicable | None | [[stage1-review-retrospective]] |
-| SB-3 | #12 | #1 | TQ-7 | SK-1 | [[agent-skills-and-second-brain-architecture]] |
+| FR-1 | #7 | #1 research; #28, #29 built; #42, #44 tests | `test_fr1_wallets.py`, `test_storage.py`, `test_system_fr1_wallets.py`, `test_system_journey.py`, `test_integration_rollback.py` | SK-5 | [[double-entry-bookkeeping-principles]] |
+| FR-2 | #7 | #3 research; #30 built; #42, #43, #44 tests | `test_fr2_transfers.py`, `test_unit_idempotency.py`, `test_system_fr2_transfers.py`, `test_integration_rollback.py`, `test_integration_concurrency.py` | SK-5 | [[idempotent-api-design-patterns]] |
+| FR-3 | #7 | #2 research; #31 built; #42, #44 tests | `test_fr3_concurrency.py`, `test_storage.py`, `test_system_fr3_concurrency.py`, `test_integration_concurrency.py` | SK-5 | [[race-conditions-and-optimistic-locking]] |
+| FR-4 | #7 | #3 research; #32 built; #42, #44 tests | `test_fr4_reversals.py`, `test_storage.py`, `test_system_fr4_reversals.py`, `test_integration_triggers.py`, `test_integration_rollback.py` | SK-4 | [[immutable-audit-trail-and-reversals]] |
+| FR-5 | #7 | #3 research; #33, #34 built; #42, #43, #44 tests | `test_fr5_reconciliation.py`, `test_unit_ledger_balance.py`, `test_system_fr5_reconciliation.py`, `test_integration_concurrency.py` | SK-5 | [[ledger-reconciliation-algorithms]] |
+| NFR-1 | #8 | #2 research; #28 built; #44 tests | `test_storage.py`, `test_integration_rollback.py`, `test_integration_wal.py` | SK-4 | [[sqlite-acid-and-wal-concurrency]] |
+| NFR-2 | #8 | #2 research; #31 built; #42, #44 tests | `test_fr3_concurrency.py`, `test_system_fr3_concurrency.py`, `test_integration_concurrency.py` | SK-5 | [[race-conditions-and-optimistic-locking]] |
+| NFR-3 | #8 | #1 research; #28 built; #43 tests; pending | `test_unit_money.py`, `test_storage.py`, `test_security_inputs.py` | SK-4 | [[integer-minor-units-money-math]] |
+| NFR-4 | #8 | #3 research; #28, #32 built; #42, #44 tests | `test_storage.py`, `test_fr4_reversals.py`, `test_system_fr4_reversals.py`, `test_integration_triggers.py` | SK-4 | [[immutable-audit-trail-and-reversals]] |
+| NFR-5 | #8 | #4 research; #23, #29 built; pending | `test_security_auth.py`, `test_security_inputs.py` | SK-4 | [[financial-api-security-and-validation]] |
+| NFR-6 | #8 | #2 research; #28 built; #42, #44 tests | `conftest.py`, `test_integration_fresh_db.py` | SK-4 | [[provider-interface-isolation]] |
+| NFR-7 | #8 | #2 research; #24, #28 built | None yet, see Section 6.4.4 | SK-4 | [[provider-interface-isolation]] |
+| NFR-8 | #8 | #1 research; #29 built; #42 tests; pending | `test_system_fr2_transfers.py`, `test_system_fr3_concurrency.py`, `test_security_auth.py`, `test_security_inputs.py` | SK-4 | [[rest-api-error-handling-and-status-codes]] |
+| SK-1 | #9 | #1 built; #35 to #37 evaluated; pending | `evaluate_brain_ingest.py` | SK-1 | [[agent-skills-and-second-brain-architecture]] |
+| SK-2 | #9 | #15 built; #39 evaluated; pending | `evaluate_brain_refine.py` | SK-2 | [[agent-skills-and-second-brain-architecture]] |
+| SK-3 | #9 | #16 built; #40 evaluated; pending | `evaluate_brain_query.py` | SK-3 | [[agent-skills-and-second-brain-architecture]] |
+| SK-4 | #9 | #17 built; #38 evaluated; pending | Manual run, recorded in `docs/skill-evaluations.md` | SK-4 | [[agent-skills-and-second-brain-architecture]] |
+| SK-5 | #9 | #43 built and evaluated; pending | `evaluate_simulate_transfer.py` | SK-5 | [[ledger-reconciliation-algorithms]] |
+| TQ-1 | #10 | #43 | `test_unit_idempotency.py`, `test_unit_ledger_balance.py`, `test_unit_money.py` | SK-4 | [[idempotent-api-design-patterns]] |
+| TQ-2 | #10 | #44 | `test_integration_rollback.py`, `test_integration_triggers.py`, `test_integration_wal.py` | SK-4 | [[sqlite-acid-and-wal-concurrency]] |
+| TQ-3 | #10 | #42 | `test_system_fr1_wallets.py` to `test_system_fr5_reconciliation.py`, `test_system_journey.py` | SK-4, SK-5 | [[rest-api-error-handling-and-status-codes]] |
+| TQ-4 | #10 | #42, #44; pending | `test_security_auth.py`, `test_security_inputs.py`, `test_system_fr3_concurrency.py`, `test_integration_concurrency.py` | SK-4, SK-5 | [[financial-api-security-and-validation]] |
+| TQ-5 | #10 | #1 checks; #28, #42, #44 | `conftest.py`, `test_integration_fresh_db.py` | SK-4 | [[provider-interface-isolation]] |
+| TQ-6 | #10 | #28, #43; pending | `test_unit_money.py`, `test_storage.py`, `test_security_inputs.py` | SK-4 | [[integer-minor-units-money-math]] |
+| TQ-7 | #10 | #5, #6; #35 to #40; #43; pending | `evaluate_brain_ingest.py`, `evaluate_brain_refine.py`, `evaluate_brain_query.py`, `evaluate_simulate_transfer.py` | SK-1 | [[agent-skills-and-second-brain-architecture]] |
+| TQ-8 | #10 | #42, #44 | `test_integration_triggers.py` (regression test for defect D-01) | SK-4 | [[stage1-review-retrospective]] |
+| Security Testing | #10 | #4 research; pending | `test_security_auth.py`, `test_security_inputs.py` | SK-4 | [[financial-api-security-and-validation]] |
+| SE-1 | #11 | #5, #6, #13 | Not applicable | SK-3 | [[stage1-review-retrospective]] |
+| SE-2 | #11 | #25, #26 | Not applicable | SK-3 | [[stage1-review-retrospective]] |
+| SE-3 | #11 | #18 to #24 | Not applicable | SK-3 | [[stage1-review-retrospective]] |
+| SE-4 | #11 | #4, #5, #6; pending | Not applicable | None | [[stage1-review-retrospective]] |
+| SE-5 | #11 | #5, #6; pending | Not applicable | None | [[stage1-review-retrospective]] |
+| SE-6 | #11 | #2 research; #24, #28 built | `test_storage.py`, `test_integration_fresh_db.py` | SK-4 | [[provider-interface-isolation]] |
+| SE-7 | #11 | #27, #34 | `test_system_fr1_wallets.py` to `test_system_fr5_reconciliation.py` | None | [[rest-api-error-handling-and-status-codes]] |
+| SB-1 | #12 | #1; #39 | `validate_brain.py` | SK-1, SK-2 | [[agent-skills-and-second-brain-architecture]] |
+| SB-2 | #12 | #1, #4; #35 to #40; #42 to #44 | Not applicable | None | [[stage1-review-retrospective]] |
+| SB-3 | #12 | #1; #15, #16, #17; #43 | `validate_skills.py` | SK-1 | [[agent-skills-and-second-brain-architecture]] |
 | SB-4 | #12 | #1 | Not applicable | None | [[stage1-ai-session-setup]] |
-| SB-5 | #12 | #1 to #6 | Not applicable | None | [[stage1-review-retrospective]] |
-| SB-6 | #12 | #1 to #4 | Not applicable | None | [[stage1-review-retrospective]] |
+| SB-5 | #12 | #1 to #6; #13 to #41; #42 to #44 | Not applicable | None | [[stage1-review-retrospective]] |
+| SB-6 | #12 | #1 to #4; #35 to #40; #42 to #44 | Not applicable | None | [[stage1-review-retrospective]] |
 
 #### 6.4.4 Known Gaps
 
@@ -522,8 +526,8 @@ This matrix links each requirement to its GitHub issue, pull request (PR), tests
 | Gap | Next step |
 | --- | --- |
 | Issues track whole groups of requirements, not single requirements | Split them, or add a checklist item per requirement, as work starts in Stage 2 |
-| Skill comparison not yet done (TQ-7) | Compare results with and without the skill |
-| Only the health check is built | Build the features under the Section 6.4.1 plan |
+| Only `brain-ingest` has been compared with and without the skill (TQ-7) | Do the same comparison for the other four skills |
+| No automated test checks that only the storage layer uses the database (NFR-7). Today only the storage layer does | Add a test that fails if any other part of `app/` uses the database directly |
 
 ## Appendix A: Glossary
 

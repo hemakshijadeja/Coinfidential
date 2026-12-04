@@ -11,6 +11,7 @@ pytest --cov=app --cov-report=term-missing
 | Date | PR / branch | Commit | Tests passed / total | Coverage (app/) | Failed steps | Run link | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-11-30 | `test/stage3-system-tests-and-plan` (local run) | `9117be9` + uncommitted changes | 246 / 246 | 96% | none | local | First run with coverage. Includes the 66 new system tests. |
+| 2026-12-04 | `test/stage3-security-and-evaluations` (local run) | `2e8b704` + uncommitted changes | 492 / 492 | 97% | none | local | Final Stage 3 run. Includes the unit, integration and new security tests. Compile, ruff, secret scan and both validators also passed. |
 
 ## Coverage per module (2026-11-30, local run)
 
@@ -50,11 +51,35 @@ What the missed lines are:
 
 ### Stage 3
 
-- **Total tests:** 246, of which 66 are system tests in `tests/system/`.
-- **Passed / failed / skipped:** 246 / 0 / 0.
-- **Coverage of `app/`:** 96% (584 statements, 23 missed).
-- **Defects found in this stage:** none so far. See [defect-log.md](defect-log.md).
-- **Notes:** Run times with coverage changed a lot between runs: one took about 3.5 minutes, but a later one took 63 seconds, compared with about 52 seconds without coverage. Most of the time is the 300-check FR-5 test (about 20 seconds).
+Final numbers from the local run on 2026-12-04 (Windows, Python 3.12.5, pytest 9.1.1, pytest-cov 7.1.0).
+
+- **Total tests:** 492.
+
+  | Folder | Tests |
+  | --- | --- |
+  | `tests/unit/` | 38 |
+  | `tests/integration/` | 52 |
+  | `tests/system/` | 66 |
+  | `tests/security/` | 156 |
+  | `tests/` (feature, storage and SRS tests from Stage 2) | 180 |
+
+- **Passed / failed / skipped:** 492 / 0 / 0.
+- **Coverage of `app/`:** 97% (584 statements, 19 missed).
+- **Defects found in this stage:** 1, D-01, fixed with a regression test. See [defect-log.md](defect-log.md).
+- **Notes:** Run times with coverage still change a lot between runs: the final full run took about 3 minutes, but an earlier one the same day took 80 seconds. Most of the time is the 300-check FR-5 test and the concurrency tests.
+
+### Coverage changes since 2026-11-30
+
+The table above is from the first run. In the final run:
+
+| Module | 2026-11-30 | 2026-12-04 | Why it changed |
+| --- | --- | --- | --- |
+| `app/errors.py` | 97% | 100% | The security tests now reach the 404 handler for unknown paths (some malformed IDs give a path that matches no route), and the handler for other HTTP errors (bodies that cannot be read, such as bad UTF-8, a 5000-digit number or JSON nested too deep). |
+| `app/ledger/transfers.py` | 98% | 100% | The security tests send money from a wallet that does not exist. |
+| `app/ledger/reconcile.py` | 96% | 96% | Lines moved to 61-62 after the D-01 fix. Still the entry that points at a missing wallet. |
+| `app/storage/sqlite_store.py` | 91% | 92% | The missing system wallet check is still not covered (line 142). |
+
+`app/api/deps.py` lines 11-15 are still not covered, for the same reason as before (TQ-5).
 
 ## Aditya - integration and local-check
 

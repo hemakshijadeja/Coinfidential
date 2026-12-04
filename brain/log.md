@@ -214,3 +214,17 @@ Append-only record of changes to the brain, oldest first. Do not edit past entri
 - Notes added: none
 - Notes updated: [[stage3-review-retrospective]]
 - Requirements linked: [[NFR-1]], [[TQ-2]], [[TQ-4]], [[TQ-5]], [[TQ-8]], [[FR-4]]
+
+## [2026-12-04] ingest | Hardh's Stage 3 AI session note
+
+- Source: Hardh's Stage 3 Claude Code session, `tests/security/`, `docs/skill-evaluations.md`, `docs/SRS.md`, `CHANGELOG.md` and `docs/testing/ci-results.md`
+- Notes added: [[stage3-ai-session-hardh]]
+- Notes updated: none
+- Requirements linked: [[TQ-4]], [[TQ-6]], [[TQ-7]], [[NFR-5]], [[NFR-7]], [[NFR-8]], [[SK-1]], [[SK-2]], [[SK-3]], [[SK-4]], [[SK-5]], [[SE-5]]
+
+## [2026-12-04] review | Hardh's section and the summary in the Stage 3 review
+
+- Source: Hardh's view of Stage 3, [[stage3-ai-session-hardh]] and the sections of all four members
+- Notes added: none
+- Notes updated: [[stage3-review-retrospective]]
+- Requirements linked: [[TQ-4]], [[TQ-7]], [[TQ-8]], [[NFR-5]], [[NFR-7]], [[NFR-8]], [[SB-2]]
