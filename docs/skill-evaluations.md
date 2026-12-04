@@ -195,3 +195,24 @@ Before the Stage 3 submission I ran the evaluation for all five skills again on 
 | `simulate-transfer` (SK-5) | 2026-12-04 | 15 of 15 | `python scripts/evaluate_simulate_transfer.py`, exit code 0. All 3 normal runs passed every step, and all 4 faults failed at the right step. The real `coinfidential.db` was not created or changed. |
 
 **Limits:** The same Claude session ran the `brain-refine` and `brain-query` skills and then checked them, and each was run once. These numbers show the skills still work at the end of Stage 3. They are not a new comparison with and without the skills.
+
+## Stage 4 - final evaluation run (Subhadeep)
+
+Before the final submission I ran the evaluation for all five skills again on Windows, on the `chore/stage4-final-review` branch with the Stage 4 changes not committed yet. For `brain-refine` and `brain-query`, Claude followed the skill on a copy outside the repo, the same way as in Stages 2 and 3, and then the script's `check` mode scored the result. I checked with `git status` that the real `brain/` folder was not changed.
+
+| Skill | Date | Checks passed | Notes |
+| --- | --- | --- | --- |
+| `brain-ingest` (SK-1) | 2026-12-04 | 132 of 132, plus 20 of 20 fault cases | `python scripts/evaluate_brain_ingest.py`, exit code 0. Same totals as Stage 3. The 3 known gaps are still not caught. |
+| `brain-refine` (SK-2) | 2026-12-04 | 14 of 14 | `setup`, then the skill, then `check`, exit code 0. The control run passed 3 of 14, as expected. The skill moved the inbox note to `resources/`, merged the duplicate WAL note into `sqlite-acid-and-wal-concurrency` and fixed the typo link. `validate_brain.py` and `validate_skills.py` passed on the copy. |
+| `brain-query` (SK-3) | 2026-12-04 | 17 of 17 | `questions`, then the skill, then `check`, exit code 0. The control run passed 9 of 17, as expected. The answers were `BEGIN IMMEDIATE` with a busy timeout, integer minor units, and `422`. Question 4 (exchange rates) said the brain has no notes and suggested `brain-ingest`. |
+| `local-check` (SK-4) | 2026-12-04 | 5 of 5 steps PASS | Ran the five steps from `SKILL.md` in PowerShell: compile, pytest (504 passed in about 2.5 minutes), server, `/health` returned `ok`, stop. I checked that port 8000 was free first. No failure case was run. |
+| `simulate-transfer` (SK-5) | 2026-12-04 | 15 of 15, and 6 of 6 steps PASS | `python scripts/evaluate_simulate_transfer.py`, exit code 0: all 3 normal runs passed and all 4 faults failed at the right step. I also ran the skill itself (`python scripts/simulate_transfer.py`) and every step passed, ending with `balanced, no problems, total still 1000`. The real `coinfidential.db` was not created or changed. |
+
+**Findings**
+
+- The results are the same as in Stage 3, so the Stage 4 changes (the token script, the OpenAPI export and `get_account` in the storage layer) did not break any skill.
+- The pytest count went from 492 to 504 because of the 12 new tests in `test_issue_token.py` and `test_openapi.py`.
+- `simulate-transfer` and the tests print a `StarletteDeprecationWarning` about `httpx`. It does not change any result, but it shows up in the output during the demo.
+
+**Limits:** The same Claude session ran the `brain-refine` and `brain-query` skills and then checked them, and each was run once. This shows the skills still work at the end of the project. It is not a new comparison with and without the skills.
+

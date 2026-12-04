@@ -122,6 +122,10 @@ class SqliteStore:
         cursor = self.conn.execute("INSERT INTO accounts (name) VALUES (?)", (name,))
         return cursor.lastrowid
 
+    def get_account(self, account_id: int) -> dict | None:
+        row = self.conn.execute("SELECT * FROM accounts WHERE id = ?", (account_id,)).fetchone()
+        return dict(row) if row else None
+
     def create_wallet(self, account_id: int, currency: str) -> int:
         cursor = self.conn.execute(
             "INSERT INTO wallets (account_id, currency) VALUES (?, ?)", (account_id, currency)

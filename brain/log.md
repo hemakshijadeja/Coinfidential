@@ -228,3 +228,59 @@ Append-only record of changes to the brain, oldest first. Do not edit past entri
 - Notes added: none
 - Notes updated: [[stage3-review-retrospective]]
 - Requirements linked: [[TQ-4]], [[TQ-7]], [[TQ-8]], [[NFR-5]], [[NFR-7]], [[NFR-8]], [[SB-2]]
+
+## [2026-12-04] ingest | Hemakshi's Stage 4 AI session note
+
+- Source: Hemakshi's Stage 4 Claude Code session, `docs/user-guide.md` and Part 5 of `docs/demo-script.md`
+- Notes added: [[stage4-ai-session-hemakshi]]
+- Notes updated: none
+- Requirements linked: [[SE-7]], [[SK-3]], [[SB-2]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]
+
+## [2026-12-04] review | Stage 4 review note and Hemakshi's section
+
+- Source: Hemakshi's view of Stage 4 and the whole project, and [[stage4-ai-session-hemakshi]]
+- Notes added: [[stage4-review-retrospective]]
+- Notes updated: none
+- Requirements linked: [[SB-2]], [[SE-7]], [[SK-3]], [[TQ-7]], [[NFR-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]
+
+## [2026-12-04] ingest | Aditya's Stage 4 AI session note
+
+- Source: Aditya's Stage 4 Claude Code session, `docs/walkthrough-fr-3.md`, Parts 4 and 6 of `docs/demo-script.md`, `docs/SRS.md` and `app/storage/sqlite_store.py`
+- Notes added: [[stage4-ai-session-aditya]]
+- Notes updated: none
+- Requirements linked: [[FR-3]], [[SE-3]], [[SE-5]], [[SK-4]], [[TQ-2]], [[TQ-4]], [[SB-2]]
+
+## [2026-12-04] review | Aditya's section in the Stage 4 review
+
+- Source: Aditya's view of Stage 4 and the whole project, and [[stage4-ai-session-aditya]]
+- Notes added: none
+- Notes updated: [[stage4-review-retrospective]]
+- Requirements linked: [[FR-3]], [[SE-5]], [[SK-4]]
+
+## [2026-12-04] ingest | Subhadeep's Stage 4 AI session note
+
+- Source: Subhadeep's Stage 4 Claude Code session, the Stage 4 section of `docs/skill-evaluations.md`, `docs/SRS.md`, Part 3 of `docs/demo-script.md` and `scripts/simulate_transfer.py`
+- Notes added: [[stage4-ai-session-subhadeep]]
+- Notes updated: none
+- Requirements linked: [[TQ-7]], [[SK-1]], [[SK-2]], [[SK-3]], [[SK-4]], [[SK-5]], [[SE-7]], [[SB-2]]
+
+## [2026-12-04] review | Subhadeep's section in the Stage 4 review
+
+- Source: Subhadeep's view of Stage 4 and the whole project, and [[stage4-ai-session-subhadeep]]
+- Notes added: none
+- Notes updated: [[stage4-review-retrospective]]
+- Requirements linked: [[TQ-1]], [[TQ-7]], [[SK-5]]
+
+## [2026-12-04] ingest | Hardh's Stage 4 AI session note
+
+- Source: Hardh's Stage 4 Claude Code session, `demo/bruno/`, `demo/README.md`, `scripts/issue_token.py`, `tests/test_issue_token.py` and Parts 1 and 2 of `docs/demo-script.md`
+- Notes added: [[stage4-ai-session-hardh]]
+- Notes updated: none
+- Requirements linked: [[FR-1]], [[FR-2]], [[FR-4]], [[FR-5]], [[NFR-5]], [[NFR-7]], [[SE-7]], [[SB-2]]
+
+## [2026-12-04] review | Hardh's section and the whole-project summary in the Stage 4 review
+
+- Source: Hardh's view of Stage 4 and the whole project, [[stage4-ai-session-hardh]] and the sections of all four members
+- Notes added: none
+- Notes updated: [[stage4-review-retrospective]]
+- Requirements linked: [[NFR-5]], [[NFR-7]], [[NFR-8]], [[TQ-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]

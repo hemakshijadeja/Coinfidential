@@ -4,7 +4,7 @@
 - **Stage:** 2 (Design)
 - **Based on:** `SRS_Stage1_Submission.pdf` and the ADRs in [docs/adr/](adr/)
 
-This document explains how Coinfidential will be built. Right now only `GET /health` exists in `app/main.py`, so everything below is the plan for Stage 2 and Stage 3.
+This document explains how Coinfidential is built. We wrote it in Stage 2 as the plan, and the code now follows it. [design.md](design.md) lists all our diagrams in one place.
 
 ## 1. Overview
 

@@ -6,7 +6,7 @@ Instructions for every AI agent and human contributor working in this repository
 
 Coinfidential is a Financial Ledger & Digital Wallet RESTful API built with Python, FastAPI and SQLite.
 
-**Current stage:** Stage 1 (Requirements). The repository holds the project foundation and a `/health` endpoint. Ledger and wallet features are not implemented yet.
+**Current stage:** Stage 4 (Final). FR-1 to FR-5 are implemented and tested.
 
 These rules apply to all ledger and wallet code:
 
@@ -37,7 +37,7 @@ These rules apply to all ledger and wallet code:
 ### Commit rules for AI agents
 
 - **Agents must not run `git commit` or `git push`.** The human developer runs all commits and pushes manually. Agents may edit files and run read-only git commands, then report what is ready to commit.
-- **AI `Co-Authored-By` trailers are strictly prohibited** in commit messages. Do not add any other AI attribution to commits or PR descriptions either. `.claude/settings.json` and `.claude/settings.local.json` are ignored by Git, so each contributor sets `includeCoAuthoredBy` to `false` in their own `.claude/settings.json`. Only `.claude/skills/` is tracked.
+- **AI `Co-Authored-By` trailers are strictly prohibited** in commit messages. Do not add any other AI attribution to commits or PR descriptions either. `.claude/settings.json` and `.claude/settings.local.json` are ignored by Git, so each contributor sets `includeCoAuthoredBy` to `false` in their own `.claude/settings.json`. In `.claude/`, only `skills/` is tracked.
 
 ## Second Brain (PARA)
 
@@ -89,11 +89,20 @@ To add research notes, use the `brain-ingest` skill. Record significant AI sessi
 
 ## Agent Skills
 
-Skills follow the [Agent Skills specification](https://agentskills.io/specification). Each skill lives in its own folder and has this entry point:
+Skills follow the [Agent Skills specification](https://agentskills.io/specification). Each skill lives in its own folder under `skills/`, in the layout the course asks for. The brain skills are grouped under `skills/brain/`:
 
 ```
-.claude/skills/<skill-name>/SKILL.md
+skills/brain/<skill-name>/SKILL.md    brain-ingest, brain-refine, brain-query
+skills/<skill-name>/SKILL.md          local-check, simulate-transfer
 ```
+
+Claude Code only finds skills in `.claude/skills/<skill-name>/SKILL.md`, so that folder holds copies. Always edit the skill in `skills/`, then copy it over:
+
+```
+python scripts/sync_skills.py
+```
+
+`validate_skills.py` fails if a copy in `.claude/skills/` is missing or different from `skills/`.
 
 `SKILL.md` starts with YAML frontmatter, followed by Markdown instructions:
 

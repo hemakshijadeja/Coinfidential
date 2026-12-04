@@ -1,4 +1,9 @@
-"""Validate the YAML frontmatter of every .claude/skills/*/SKILL.md file.
+"""Validate the YAML frontmatter of every skill in skills/ and its copy in .claude/skills/.
+
+skills/ holds the skills in the course layout (skills/brain/brain-query/SKILL.md,
+skills/local-check/SKILL.md and so on). .claude/skills/ holds the copies Claude Code
+reads, made by scripts/sync_skills.py. This script checks both, and fails if a copy
+is missing or different.
 
 Exits with status 0 if all skills are valid, or 1 if any check fails.
 """
@@ -11,6 +16,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / ".claude" / "skills"
+SOURCE_DIR = ROOT / "skills"
 
 FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*$", re.DOTALL | re.MULTILINE)
 SKILL_NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
@@ -72,26 +78,57 @@ def validate_description(description: object) -> list[str]:
     return []
 
 
+def check_copies(source_dirs: list[Path], claude_dirs: list[Path]) -> list[str]:
+    """Each skill in skills/ needs the same SKILL.md in .claude/skills/, and no extras."""
+    errors = []
+    source_names = {path.name for path in source_dirs}
+    for source in source_dirs:
+        copy = SKILLS_DIR / source.name / "SKILL.md"
+        if not copy.is_file():
+            errors.append(f"{source.name}: .claude/skills/{source.name}/SKILL.md is missing")
+        elif copy.read_bytes() != (source / "SKILL.md").read_bytes():
+            errors.append(f"{source.name}: .claude/skills/ copy is different from skills/")
+    for claude_dir in claude_dirs:
+        if claude_dir.name not in source_names:
+            errors.append(f"{claude_dir.name}: is in .claude/skills/ but not in skills/")
+    return errors
+
+
 def main() -> int:
-    skill_dirs = (
+    claude_dirs = (
         sorted(path for path in SKILLS_DIR.iterdir() if path.is_dir())
         if SKILLS_DIR.is_dir()
         else []
     )
-    if not skill_dirs:
-        print(f"FAIL: no skills found in {SKILLS_DIR}")
+    source_dirs = (
+        sorted(skill_file.parent for skill_file in SOURCE_DIR.rglob("SKILL.md"))
+        if SOURCE_DIR.is_dir()
+        else []
+    )
+    if not source_dirs:
+        print(f"FAIL: no skills found in {SOURCE_DIR}")
         return 1
 
     failed = False
-    for skill_dir in skill_dirs:
+    for skill_dir in source_dirs:
         errors = validate_skill(skill_dir)
+        label = skill_dir.relative_to(ROOT).as_posix()
         if errors:
             failed = True
-            print(f"FAIL: {skill_dir.name}")
+            print(f"FAIL: {label}")
             for error in errors:
                 print(f"  - {error}")
         else:
-            print(f"OK: {skill_dir.name}")
+            print(f"OK: {label}")
+
+    copy_errors = check_copies(source_dirs, claude_dirs)
+    if copy_errors:
+        failed = True
+        print("FAIL: .claude/skills/ is out of sync. Run python scripts/sync_skills.py")
+        for error in copy_errors:
+            print(f"  - {error}")
+    else:
+        print("OK: .claude/skills/ matches skills/")
 
     return 1 if failed else 0
 

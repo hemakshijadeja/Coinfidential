@@ -17,6 +17,7 @@ erDiagram
     TRANSACTIONS |o--o| TRANSACTIONS : "reverses"
     ACCOUNTS ||--o{ IDEMPOTENCY_KEYS : sends
     IDEMPOTENCY_KEYS |o--o| TRANSACTIONS : "points to"
+    ACCOUNTS |o--o{ TOKENS : "signs in with"
 
     ACCOUNTS {
         INTEGER id PK
@@ -54,6 +55,13 @@ erDiagram
         INTEGER transaction_id FK "NULL if rejected"
         INTEGER status_code
         TEXT response_body
+        TEXT created_at
+    }
+    TOKENS {
+        TEXT token_hash PK "SHA-256, never the token itself"
+        INTEGER account_id FK "NULL for admin tokens"
+        TEXT role "user or admin"
+        TEXT expires_at
         TEXT created_at
     }
 ```

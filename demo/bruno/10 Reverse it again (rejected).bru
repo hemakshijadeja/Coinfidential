@@ -1,0 +1,23 @@
+meta {
+  name: 10 Reverse it again (rejected)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/transfers/{{transfer_id}}/reversal
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{asha_token}}
+}
+
+headers {
+  Idempotency-Key: demo-reversal-002
+}
+
+assert {
+  res.status: eq 409
+}
