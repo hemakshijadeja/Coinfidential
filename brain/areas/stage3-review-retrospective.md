@@ -9,7 +9,7 @@ created: 2026-11-30
 source:
   - "Git history of this repository, branch test/stage3-system-tests-and-plan"
   - "Each member's own view of Stage 3"
-related_requirements: [SB-2, TQ-1, TQ-2, TQ-3, TQ-4, TQ-5, TQ-6, TQ-7, TQ-8, SK-5, NFR-1, FR-1, FR-2, FR-3, FR-4, FR-5]
+related_requirements: [SB-2, TQ-1, TQ-2, TQ-3, TQ-4, TQ-5, TQ-6, TQ-7, TQ-8, SK-5, NFR-1, NFR-5, NFR-7, NFR-8, FR-1, FR-2, FR-3, FR-4, FR-5]
 ---
 
 # Stage 3 Review and Retrospective
@@ -17,6 +17,10 @@ related_requirements: [SB-2, TQ-1, TQ-2, TQ-3, TQ-4, TQ-5, TQ-6, TQ-7, TQ-8, SK-
 ## Summary
 
 This is the Stage 3 review note for [[SB-2]]. Each member adds their own section on what worked, what didn't and what to change. It follows on from [[stage2-review-retrospective]].
+
+Stage 3 was about testing, and every level in the test plan now has tests: 38 unit, 52 integration, 66 system and 156 security tests. With the 180 earlier feature, storage and SRS tests, that makes 492 tests, all passing, with 97% coverage of `app/`. The tests found one real bug, D-01, a way to rewrite ledger entries with `INSERT OR REPLACE`, which Aditya fixed with a regression test ([[TQ-8]]). The new `simulate-transfer` skill and the other four skills all passed their evaluations ([[TQ-7]]).
+
+All four of us had the same problem with Claude: small mistakes in its first drafts, so every test had to be read. Hemakshi and Aditya both noted that the slow FR-5 tests make the suite take minutes. The main things left for Stage 4 are to move the old test files into the test plan's folders, speed up the slow tests, add a test for [[NFR-7]], and decide on the open behaviour questions in the members' notes.
 
 ## Key points
 
@@ -79,6 +83,26 @@ This is the Stage 3 review note for [[SB-2]]. Each member adds their own section
 - Use fewer checks in the slow FR-5 tests to keep CI fast.
 - Update the Stage 3 summary in `docs/testing/ci-results.md`, which still says 246 tests and no defects. Details are in [[stage3-ai-session-aditya]].
 
+### Hardh
+
+**What worked**
+
+- 156 security tests in `tests/security/` cover every item on the SRS security list: bad and expired tokens, other people's wallets, bad amounts, malformed IDs with SQL injection, sending to the same wallet, bad idempotency keys and extra fields ([[TQ-4]], [[NFR-5]]). Each one also checks that no balance changed and that the reply shows no internal details or echoed input ([[NFR-8]]).
+- The evaluations for all five skills passed before the submission, and the control runs failed as expected ([[TQ-7]]).
+- The SRS traceability matrix now lists the real test files and PR numbers, `docs/testing/ci-results.md` has the final numbers (492 tests, 97% coverage), and the changelog has a v0.3.0 section.
+
+**What didn't work**
+
+- The security tests found no bugs, so D-01 is still the only defect.
+- Claude's first versions had small mistakes: helpers planned in `conftest.py`, a 100,000-character test ID that broke the output, a self-skipping test and a file whose line endings it changed by accident.
+- The same Claude session ran `brain-refine` and `brain-query` and then checked them, so those results are a spot check.
+
+**What to change**
+
+- Add a test for [[NFR-7]], which has none yet.
+- Decide as a team if a transfer should check ownership before rejecting a send to the same wallet, and if idempotency keys should allow control characters.
+- Compare the other four skills with and without the skill, as was done for `brain-ingest`. Details are in [[stage3-ai-session-hardh]].
+
 ## Relevance to Coinfidential
 
 Stage 4 is the live demonstration, so the test suite and CI need to be in good shape before it.
@@ -88,6 +112,8 @@ Stage 4 is the live demonstration, so the test suite and CI need to be in good s
 - [[SB-2]]: This is the Stage 3 review note.
 - [[TQ-1]], [[TQ-2]], [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-6]], [[TQ-8]]: The testing work reviewed here.
 - [[NFR-1]]: The rollback tests in `tests/integration/`.
+- [[NFR-5]], [[NFR-8]]: The security tests in `tests/security/`.
+- [[NFR-7]]: Still has no test.
 - [[TQ-7]], [[SK-5]]: The `simulate-transfer` skill and its evaluation.
 - [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]]: The features the system tests and the skill cover.
 
@@ -97,6 +123,7 @@ Stage 4 is the live demonstration, so the test suite and CI need to be in good s
 - [[stage3-ai-session-hemakshi]]: Hemakshi's own Stage 3 AI session note.
 - [[stage3-ai-session-subhadeep]]: Subhadeep's own Stage 3 AI session note.
 - [[stage3-ai-session-aditya]]: Aditya's own Stage 3 AI session note.
+- [[stage3-ai-session-hardh]]: Hardh's own Stage 3 AI session note.
 
 ## Open questions
 

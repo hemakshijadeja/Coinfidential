@@ -181,3 +181,17 @@ Command: `python scripts/evaluate_simulate_transfer.py` (exit code 0, 15 of 15 c
 - The tampered balance and the one-sided entry were both caught by the reconciliation check, which shows the last step is doing real work and is not just calling the endpoint.
 
 **Limits:** I chose the faults myself, and each fault run happened once. The three normal runs all gave the same result, but that does not prove the concurrent step can never be flaky on a slower machine. This is a spot check.
+
+## Stage 3 - full evaluation run (Hardh)
+
+Before the Stage 3 submission I ran the evaluation for all five skills again on the same day, on Windows. For `brain-refine` and `brain-query`, Claude followed the skill on a copy outside the repo, the same way as in Stage 2, and then the script's `check` mode scored the result. The real `brain/` folder was not changed.
+
+| Skill | Date | Checks passed | Notes |
+| --- | --- | --- | --- |
+| `brain-ingest` (SK-1) | 2026-12-04 | 132 of 132, plus 20 of 20 fault cases | `python scripts/evaluate_brain_ingest.py`, exit code 0. Same totals as Stage 2, including the 3 known gaps, which are still not caught. |
+| `brain-refine` (SK-2) | 2026-12-04 | 14 of 14 | `setup`, then the skill, then `check`, exit code 0. The control run (no refine) passed 3 of 14, as expected. The skill moved the inbox note to `resources/`, merged the duplicate WAL note and fixed the typo link. `validate_brain.py` and `validate_skills.py` passed on the copy. |
+| `brain-query` (SK-3) | 2026-12-04 | 17 of 17 | `questions`, then the skill, then `check`, exit code 0. The control run (bad answers) passed 9 of 17, as expected. Question 4 (exchange rates) again said the brain has no notes and suggested `brain-ingest`. |
+| `local-check` (SK-4) | 2026-12-04 | 5 of 5 steps PASS | Ran the five steps from `SKILL.md` in PowerShell: compile, pytest (492 passed, 1 skipped), server, `/health` returned `ok`, stop. I checked that port 8000 was free first, because of the gap Aditya found. The pytest count includes my new `tests/security/` tests, which were not committed yet. No failure case was run this time. |
+| `simulate-transfer` (SK-5) | 2026-12-04 | 15 of 15 | `python scripts/evaluate_simulate_transfer.py`, exit code 0. All 3 normal runs passed every step, and all 4 faults failed at the right step. The real `coinfidential.db` was not created or changed. |
+
+**Limits:** The same Claude session ran the `brain-refine` and `brain-query` skills and then checked them, and each was run once. These numbers show the skills still work at the end of Stage 3. They are not a new comparison with and without the skills.
