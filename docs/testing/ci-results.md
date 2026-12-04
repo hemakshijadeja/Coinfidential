@@ -55,3 +55,31 @@ What the missed lines are:
 - **Coverage of `app/`:** 96% (584 statements, 23 missed).
 - **Defects found in this stage:** none so far. See [defect-log.md](defect-log.md).
 - **Notes:** Run times with coverage changed a lot between runs: one took about 3.5 minutes, but a later one took 63 seconds, compared with about 52 seconds without coverage. Most of the time is the 300-check FR-5 test (about 20 seconds).
+
+## Aditya - integration and local-check
+
+Local run on 2026-12-04, branch `test/stage3-integration-and-concurrency` at `eb24c1f` plus uncommitted changes. Windows, Python 3.12.5, pytest 9.1.1.
+
+### local-check skill
+
+| Step | Result |
+| --- | --- |
+| compile (`python -m compileall -q app scripts tests`) | PASS |
+| pytest (`python -m pytest`) | PASS (336 passed, 0 failed, 41 s) |
+| server (`uvicorn app.main:app --port 8000` starts) | PASS |
+| health (`GET /health` returns `status: ok`) | PASS |
+| stop (server process is gone) | PASS |
+
+### Integration tests (`tests/integration/`)
+
+52 tests, all passing, in about 7 seconds.
+
+| File | Tests | What it covers |
+| --- | --- | --- |
+| `test_integration_rollback.py` | 28 | NFR-1: a forced failure at each step of a transfer, a reversal and a wallet creation, including COMMIT, leaves the database unchanged. |
+| `test_integration_triggers.py` | 11 | FR-4: UPDATE, DELETE and REPLACE are blocked on a plain sqlite3 connection. Regression test for [D-01](defect-log.md). |
+| `test_integration_concurrency.py` | 8 | FR-2, FR-3, FR-5: 8 payments of 100 from 100 (5 runs), mixed payments on one wallet, 8 requests with one idempotency key, and 200 reconciliation checks during payments. |
+| `test_integration_fresh_db.py` | 3 | TQ-5: each test gets its own fresh file database. |
+| `test_integration_wal.py` | 2 | WAL mode is saved in the file, and an open reader does not block a writer. |
+
+The concurrency tests passed 10 runs in a row, and the full suite passed 3 runs in a row.

@@ -21,7 +21,8 @@ No notes yet.
 - [[stage2-review-retrospective]]: Stage 2 review, with each member's view of what worked, what didn't and what to change. Requirements: [[SB-2]], [[SE-2]], [[SE-3]], [[SK-2]], [[SK-3]], [[SK-4]], [[TQ-7]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
 - [[stage3-ai-session-hemakshi]]: Hemakshi's AI session note on using Claude for the test plan, the system tests and CI coverage in Stage 3. Requirements: [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-8]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
 - [[stage3-ai-session-subhadeep]]: Subhadeep's AI session note on using Claude for the unit tests, the `simulate-transfer` skill and its evaluation in Stage 3. Requirements: [[TQ-1]], [[TQ-6]], [[TQ-7]], [[TQ-8]], [[SK-5]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
-- [[stage3-review-retrospective]]: Stage 3 review, with each member's view of what worked, what didn't and what to change. Requirements: [[SB-2]], [[TQ-1]], [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-6]], [[TQ-7]], [[TQ-8]], [[SK-5]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
+- [[stage3-ai-session-aditya]]: Aditya's AI session note on using Claude for the integration and concurrency tests, defect D-01 and `local-check` in Stage 3. Requirements: [[TQ-2]], [[TQ-4]], [[TQ-5]], [[TQ-8]], [[NFR-1]], [[NFR-6]], [[SK-4]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
+- [[stage3-review-retrospective]]: Stage 3 review, with each member's view of what worked, what didn't and what to change. Requirements: [[SB-2]], [[TQ-1]], [[TQ-2]], [[TQ-3]], [[TQ-4]], [[TQ-5]], [[TQ-6]], [[TQ-7]], [[TQ-8]], [[SK-5]], [[NFR-1]], [[FR-1]], [[FR-2]], [[FR-3]], [[FR-4]], [[FR-5]].
 
 ## Resources
 

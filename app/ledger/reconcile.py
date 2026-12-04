@@ -17,6 +17,8 @@ LEDGER_TRIGGERS = [
     "ledger_no_delete",
     "transactions_no_update",
     "transactions_no_delete",
+    "ledger_no_replace",
+    "transactions_no_replace",
 ]
 
 

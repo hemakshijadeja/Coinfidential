@@ -69,7 +69,6 @@ CREATE INDEX IF NOT EXISTS ledger_entries_transaction ON ledger_entries (transac
 
 -- Append-only triggers (FR-4.1). RAISE(ABORT) only cancels the statement,
 -- so write_transaction() still rolls back the whole transaction.
--- INSERT OR REPLACE is also blocked because each connection sets recursive_triggers=ON.
 CREATE TRIGGER IF NOT EXISTS ledger_no_update BEFORE UPDATE ON ledger_entries
 BEGIN SELECT RAISE(ABORT, 'ledger is append-only'); END;
 
@@ -80,6 +79,19 @@ CREATE TRIGGER IF NOT EXISTS transactions_no_update BEFORE UPDATE ON transaction
 BEGIN SELECT RAISE(ABORT, 'transactions are append-only'); END;
 
 CREATE TRIGGER IF NOT EXISTS transactions_no_delete BEFORE DELETE ON transactions
+BEGIN SELECT RAISE(ABORT, 'transactions are append-only'); END;
+
+-- INSERT OR REPLACE deletes the clashing row and inserts a new one. That delete only
+-- fires the no_delete triggers when recursive_triggers=ON, and a connection that did not
+-- come from connect() (the sqlite3 CLI, a DB browser, a script) has it OFF. So we also
+-- refuse any insert that would land on a row that already exists (defect D-01).
+-- These fire before SQLite resolves the conflict, so they work on every connection.
+CREATE TRIGGER IF NOT EXISTS ledger_no_replace BEFORE INSERT ON ledger_entries
+WHEN EXISTS (SELECT 1 FROM ledger_entries WHERE id = NEW.id OR hash = NEW.hash)
+BEGIN SELECT RAISE(ABORT, 'ledger is append-only'); END;
+
+CREATE TRIGGER IF NOT EXISTS transactions_no_replace BEFORE INSERT ON transactions
+WHEN EXISTS (SELECT 1 FROM transactions WHERE id = NEW.id OR reverses = NEW.reverses)
 BEGIN SELECT RAISE(ABORT, 'transactions are append-only'); END;
 
 -- One system account and wallet per currency. They fund new wallets and may go negative (BR-2).
