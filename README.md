@@ -41,6 +41,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
+- `http://127.0.0.1:8000/` opens the **web UI** (`frontend/`). See [Use the web UI](#use-the-web-ui).
 - `http://127.0.0.1:8000/health` returns `{"status": "ok"}`.
 - `http://127.0.0.1:8000/docs` lets you try every endpoint in the browser.
 
@@ -56,6 +57,18 @@ python scripts/issue_token.py --role user --account-id 3
 ```
 
 Admin tokens last 1 hour and user tokens last 24 hours. The token is printed once. Never commit it. See [docs/user-guide.md](docs/user-guide.md) for how to use the API.
+
+## Use the web UI
+
+Start the server and open `http://127.0.0.1:8000/`. It is a simple page in plain HTML, CSS and JavaScript (`frontend/`), served by the app at `/ui/`, that calls the same API:
+
+1. Paste an admin token, then create accounts (FR-1).
+2. Make a user token for one of the new accounts and paste it.
+3. Send money (FR-2, FR-3). **Retry with same key** shows that a retry never moves money twice.
+4. View a transfer and reverse it (FR-4).
+5. Run reconciliation as admin (FR-5).
+
+Every request and its JSON reply appear in the request log at the bottom. Tokens stay in the page's input boxes only. They are never saved or shown in the log.
 
 ## Run the demo
 
@@ -118,6 +131,7 @@ The evaluation results are in [docs/testing.md](docs/testing.md) (summary) and [
 | `app/storage/` | `WalletStore` interface, `SqliteStore` and `schema.sql` (the only place with SQL) |
 | `tests/` | Unit, integration, system and security tests |
 | `scripts/` | Token tool, OpenAPI export, skill scripts and CI checks |
+| `frontend/` | Web UI (HTML, CSS, JavaScript) served at `/ui/` |
 | `demo/` | Bruno collection for the live demo |
 | `docs/` | SRS, design, user guide, ADRs and testing docs |
 | `brain/` | Second Brain project notes, organized with PARA |
