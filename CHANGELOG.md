@@ -2,6 +2,13 @@
 
 All the main changes to Coinfidential are listed here.
 
+## Unreleased
+
+### Added
+
+- A simple web UI in `frontend/` (plain HTML, CSS and JavaScript, no build step), served by the app at `/ui/`. `/` redirects to it. It covers creating accounts, viewing wallets, sending money with an idempotency key (including a "retry with same key" button), viewing and reversing transfers, and reconciliation, with a log of every request and reply. Tokens are never saved.
+- `tests/test_frontend.py`: the page is served, `/` redirects to it, and it does not appear in the API schema.
+
 ## v1.0.0 - Stage 4
 
 Stage 4 was the final review. We got the project ready for the live demo and the final submission.

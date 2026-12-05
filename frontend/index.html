@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coinfidential</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Coinfidential</span>
+      <span class="brand-sub">Double-entry wallet ledger</span>
+    </div>
+    <div class="health" id="health" title="Result of GET /health">
+      <span class="dot"></span><span class="health-text">Checking server…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="column">
+
+      <!-- Tokens -->
+      <article class="card">
+        <h2>Access tokens</h2>
+        <p class="hint">Tokens come from the operator: <code>python scripts/issue_token.py --role admin</code> or <code>--role user --account-id N</code>. They stay in this tab only and are never saved.</p>
+        <label>Admin token
+          <input type="password" id="adminToken" autocomplete="off" spellcheck="false" placeholder="Paste the admin token">
+        </label>
+        <label>User token
+          <input type="password" id="userToken" autocomplete="off" spellcheck="false" placeholder="Paste a user token">
+        </label>
+        <label class="inline"><input type="checkbox" id="showTokens"> Show tokens</label>
+      </article>
+
+      <!-- FR-1 -->
+      <article class="card">
+        <h2>Create account <span class="tag">FR-1 · admin</span></h2>
+        <form id="createAccountForm">
+          <label>Name
+            <input type="text" id="accName" maxlength="100" required placeholder="Asha">
+          </label>
+          <div class="row">
+            <label><input type="checkbox" id="accInrOn" checked> INR wallet
+              <input type="number" id="accInr" min="0" step="1" value="100000">
+              <span class="money" data-for="accInr"></span>
+            </label>
+            <label><input type="checkbox" id="accUsdOn"> USD wallet
+              <input type="number" id="accUsd" min="0" step="1" value="0">
+              <span class="money" data-for="accUsd"></span>
+            </label>
+          </div>
+          <p class="hint">Starting balances are in minor units (paise or cents) and are moved from the system wallet, so the ledger always balances.</p>
+          <button type="submit">Create account</button>
+        </form>
+        <div class="result" id="createAccountResult"></div>
+      </article>
+
+      <!-- Wallet -->
+      <article class="card">
+        <h2>View wallet</h2>
+        <form id="walletForm" class="row">
+          <label>Wallet ID
+            <input type="number" id="walletId" min="1" step="1" required>
+          </label>
+          <label>As
+            <select id="walletAs"><option value="user">User</option><option value="admin">Admin</option></select>
+          </label>
+          <button type="submit">View</button>
+        </form>
+        <div class="result" id="walletResult"></div>
+      </article>
+    </section>
+
+    <section class="column">
+
+      <!-- FR-2 / FR-3 -->
+      <article class="card">
+        <h2>Send money <span class="tag">FR-2 · FR-3 · user</span></h2>
+        <form id="transferForm">
+          <div class="row">
+            <label>From wallet
+              <input type="number" id="fromWallet" min="1" step="1" required>
+            </label>
+            <label>To wallet
+              <input type="number" id="toWallet" min="1" step="1" required>
+            </label>
+          </div>
+          <label>Amount (minor units)
+            <input type="number" id="amount" min="1" step="1" required value="2500">
+            <span class="money" data-for="amount"></span>
+          </label>
+          <label>Idempotency key
+            <div class="row tight">
+              <input type="text" id="idemKey" spellcheck="false" required>
+              <button type="button" class="secondary" id="newKey">New key</button>
+            </div>
+          </label>
+          <div class="row tight">
+            <button type="submit">Send</button>
+            <button type="button" class="secondary" id="retrySame" title="Send the exact same request again with the same key">Retry with same key</button>
+          </div>
+          <p class="hint">Retrying with the same key returns the first result and never moves money twice. A new payment needs a new key.</p>
+        </form>
+        <div class="result" id="transferResult"></div>
+      </article>
+
+      <!-- FR-4 -->
+      <article class="card">
+        <h2>Transfer and reversal <span class="tag">FR-4</span></h2>
+        <form id="transferLookupForm" class="row">
+          <label>Transfer ID
+            <input type="number" id="transferId" min="1" step="1" required>
+          </label>
+          <label>As
+            <select id="transferAs"><option value="user">User</option><option value="admin">Admin</option></select>
+          </label>
+          <button type="submit" class="secondary">View</button>
+          <button type="button" id="reverseBtn">Reverse</button>
+        </form>
+        <p class="hint">A reversal is a new record that moves the full amount back. The original is never changed, and a transfer can only be reversed once.</p>
+        <div class="result" id="transferLookupResult"></div>
+      </article>
+
+      <!-- FR-5 -->
+      <article class="card">
+        <h2>Reconcile ledger <span class="tag">FR-5 · admin</span></h2>
+        <p class="hint">Reads one snapshot of the whole ledger and checks debits equal credits, every balance matches its entries, and the hash chain and triggers are intact. It never changes data.</p>
+        <button type="button" id="reconcileBtn">Run reconciliation</button>
+        <div class="result" id="reconcileResult"></div>
+      </article>
+    </section>
+  </main>
+
+  <section class="log-wrap">
+    <div class="log-head">
+      <h2>Request log</h2>
+      <button type="button" class="secondary small" id="clearLog">Clear</button>
+    </div>
+    <ol class="log" id="log"></ol>
+  </section>
+
+  <footer class="foot">
+    API docs at <a href="/docs">/docs</a> · Money is stored as whole minor units, never floats.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
